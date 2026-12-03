@@ -1,0 +1,8 @@
+{
+  "name": "wfxt-plant-care",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/test-logic.mjs"
+  }
+}

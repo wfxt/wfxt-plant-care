@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>浇花提醒</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>浇花提醒</h1>
+    <p class="app-sub" id="today-label">—</p>
+  </header>
+
+  <nav class="tabs" aria-label="页面切换">
+    <a class="tab is-active" href="#today" data-tab="today">今日</a>
+    <a class="tab" href="#plants" data-tab="plants">植物</a>
+    <a class="tab" href="#records" data-tab="records">记录</a>
+    <a class="tab" href="#settings" data-tab="settings">设置</a>
+  </nav>
+
+  <main id="main">
+    <div class="error-box" id="error-box" role="alert" hidden></div>
+
+    <section class="page" id="page-today" data-page="today">
+      <h2>今日</h2>
+      <p class="hint">未来 3 天</p>
+      <div class="list" id="today-list"></div>
+    </section>
+
+    <section class="page" id="page-plants" data-page="plants" hidden>
+      <h2>植物</h2>
+      <div class="cards" id="plants-list"></div>
+    </section>
+
+    <section class="page" id="page-records" data-page="records" hidden>
+      <h2>记录</h2>
+      <p class="hint" id="records-status" role="status"></p>
+      <div class="cards" id="records-list"></div>
+    </section>
+
+    <section class="page" id="page-settings" data-page="settings" hidden>
+      <h2>设置</h2>
+
+      <section class="github">
+        <h3>GitHub 写入</h3>
+
+        <label class="field">
+          <span>token</span>
+          <input id="gh-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </label>
+
+        <p class="hint">网页上的「记录」要把 state.json 写回仓库，需要这个 token：fine-grained PAT，只选 wfxt-plant-care 仓库、Contents: Read and write。它只存在本机浏览器的 localStorage，不会提交到仓库。</p>
+        <p class="hint status" id="settings-status" role="status"></p>
+      </section>
+
+      <section class="calendar">
+        <h3>日历</h3>
+
+        <button type="button" class="btn" id="download-ics" disabled>下载 water.ics</button>
+        <p class="hint">若浏览器直接打开文本，请长按页面，存储到文件。</p>
+
+        <button type="button" class="btn" id="copy-subscribe" disabled>复制订阅地址</button>
+        <p class="hint">用设置、日历、账户、添加账户、其他、添加已订阅的日历，粘贴这个地址，之后才会自动更新；下载导入的日历不会更新。</p>
+
+        <p class="hint url" id="subscribe-url">—</p>
+        <p class="hint status" id="calendar-status" role="status"></p>
+      </section>
+
+      <p class="placeholder">其他设置待实现</p>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

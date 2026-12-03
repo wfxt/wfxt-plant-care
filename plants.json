@@ -1,0 +1,53 @@
+{
+  "env": {
+    "city": "上海",
+    "lat": 31.23,
+    "lon": 121.47,
+    "room": "卧室",
+    "floor": 2,
+    "orientation": "朝南",
+    "window": "有窗，窗帘常年遮住一半",
+    "lightFactor": 0.55
+  },
+  "plants": [
+    {
+      "id": "test-manual",
+      "name": "",
+      "species": "",
+      "wateringMode": "manual",
+      "interval": {
+        "spring": 3,
+        "summer": 3,
+        "autumn": 3,
+        "winter": 3
+      },
+      "checkInterval": null,
+      "droughtTolerant": null,
+      "pot": "",
+      "location": "",
+      "note": "仅验证管道，上线前删除",
+      "toxic": null,
+      "fertileMonths": [],
+      "fertileInterval": null,
+      "encyclopedia": null,
+      "archived": false
+    },
+    {
+      "id": "test-self",
+      "name": "",
+      "species": "",
+      "wateringMode": "self",
+      "interval": null,
+      "checkInterval": 2,
+      "droughtTolerant": null,
+      "pot": "",
+      "location": "",
+      "note": "仅验证管道，上线前删除",
+      "toxic": null,
+      "fertileMonths": [],
+      "fertileInterval": null,
+      "encyclopedia": null,
+      "archived": false
+    }
+  ]
+}

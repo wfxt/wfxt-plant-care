@@ -1,0 +1,328 @@
+/* style.css —— 移动端优先，单列布局，不引入任何框架或 CDN。 */
+
+:root {
+  --bg: #f6f7f2;
+  --card: #ffffff;
+  --ink: #1f2a24;
+  --muted: #5b665f;
+  --line: #dde3da;
+  --accent: #2f6b46;
+  --accent-soft: #e3efe6;
+  --danger: #9b2c2c;
+  --danger-soft: #fdecec;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app-header {
+  padding: 20px 16px 8px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.app-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--bg);
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.tab.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+main {
+  padding: 8px 16px 32px;
+}
+
+h2 {
+  margin: 12px 0 4px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.hint {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.placeholder {
+  margin: 16px 0;
+  padding: 24px 16px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 16px;
+  text-align: center;
+}
+
+.error-box {
+  margin: 8px 0 12px;
+  padding: 12px 14px;
+  border: 1px solid #f3c6c6;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.list,
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.day-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.day-title {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.event {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.event-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.event-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.event-desc {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  white-space: pre-line;
+}
+
+.badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.badge-fertilize {
+  background: #f3ecd9;
+  color: #7a5a1f;
+}
+
+.card {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.card-name {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.card-location {
+  margin: 2px 0 10px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.card-rows {
+  display: grid;
+  grid-template-columns: 5em 1fr;
+  gap: 6px 12px;
+  margin: 0;
+  font-size: 16px;
+}
+
+.card-rows dt {
+  color: var(--muted);
+}
+
+.card-rows dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.calendar {
+  margin: 8px 0 20px;
+}
+
+.calendar h3 {
+  margin: 4px 0 12px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn + .hint {
+  margin: 8px 0 20px;
+}
+
+.url {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.status {
+  min-height: 1.6em;
+  color: var(--accent);
+}
+
+.github {
+  margin: 8px 0 24px;
+}
+
+.github h3 {
+  margin: 4px 0 12px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.field {
+  display: block;
+  margin: 0 0 12px;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn-row .btn {
+  flex: 1 1 30%;
+  width: auto;
+  padding: 0 8px;
+}
+
+.status.is-error {
+  color: var(--danger);
+}
+
+@media (min-width: 720px) {
+  .app-header,
+  .tabs,
+  main {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
