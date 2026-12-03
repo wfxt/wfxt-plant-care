@@ -10,6 +10,7 @@ const YMD_RE = /^\d{4}-\d{2}-\d{2}$/;
 //   { precipitation_sum: number[], temperature_2m_max: number[] }  ← fetchForecast 的返回
 //   [{ precipitation, tempMax }]                                    ← 旧数据/测试用
 // 只取前 3 天做判断；取不到天气时调用方传 null。
+// 天气只修正「未来 3 天内到期」的下一次事件，更远的事件按固定间隔（等临近再每天重算）。
 // 光照系数由调用方放进 plant.lightFactor（或 options.lightFactor），缺省 1（不生效）。
 
 function pad2(n) {
@@ -130,14 +131,19 @@ function baseDaysOf(plant, season) {
   return Number.isFinite(days) && days > 0 ? days : null;
 }
 
-export function nextEventYmd(plant, lastYmd, season, forecast) {
+export function nextEventYmd(plant, lastYmd, season, forecast, today = shanghaiToday()) {
   const raw = baseDaysOf(plant, season);
   if (raw === null) return { ymd: null, reason: '缺少有效间隔，未生成' };
 
   const hasLf = Number.isFinite(Number(plant && plant.lightFactor));
   const lf = hasLf ? Number(plant.lightFactor) : 1;
   const days = lightFactorDays(raw, lf);
-  const adjust = weatherAdjust(days, forecast, plant);
+  const candidate = addDaysYmd(lastYmd, days);
+  const windowEnd = addDaysYmd(today, 2);
+  const inWindow = candidate >= today && candidate <= windowEnd;
+  const adjust = inWindow
+    ? weatherAdjust(days, forecast, plant)
+    : { delta: 0, reason: '距离较远，未参考天气' };
 
   const parts = [];
   if (lf < 0.7) parts.push(`光照系数 ${lf}：${raw}→${days} 天`);
@@ -202,9 +208,15 @@ function addWaterLike(out, plant, type, action, lastYmd, baseOfSeason, lf, today
     let reason = '按固定间隔';
 
     if (first) {
-      const adjust = weatherAdjust(days, forecast, plant);
-      days += adjust.delta;
-      reason = adjust.reason;
+      const candidate = addDaysYmd(cursor, days);
+      const windowEnd = addDaysYmd(today, 2);
+      if (candidate >= today && candidate <= windowEnd) {
+        const adjust = weatherAdjust(days, forecast, plant);
+        days += adjust.delta;
+        reason = adjust.reason;
+      } else {
+        reason = '距离较远，未参考天气';
+      }
     }
 
     const lightNote = lf < 0.7
@@ -260,7 +272,9 @@ export function buildEvents(plants, state, forecast, options = {}) {
         ? Number(options.lightFactor)
         : 1;
 
-    const nextFertilize = plant.wateringMode === 'manual'
+    const hasFertilizePlan = Number(plant.fertileInterval) > 0
+      && Array.isArray(plant.fertileMonths) && plant.fertileMonths.length > 0;
+    const nextFertilize = plant.wateringMode === 'manual' && hasFertilizePlan
       ? nextFertilizeYmd(plant, record.lastFertilized, today)
       : undefined;
 

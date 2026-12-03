@@ -232,7 +232,7 @@ check('buildEvents：施肥只落在 fertileMonths 里', () => {
 check('buildEvents：下雨把第一次浇水顺延', () => {
   const rain = [{ precipitation: 12 }, { precipitation: 12 }, { precipitation: 2 }];
   const events = buildEvents([manual], { p1: { lastWatered: '2026-05-10' } }, rain, {
-    today: '2026-05-10',
+    today: '2026-05-11',
     horizonDays: 12,
   });
   assert.equal(events[0].ymd, '2026-05-17');
@@ -241,10 +241,27 @@ check('buildEvents：下雨把第一次浇水顺延', () => {
 check('buildEvents：高温把第一次浇水提前', () => {
   const heat = [{ tempMax: 34 }, { tempMax: 34 }, { tempMax: 34 }];
   const events = buildEvents([manual], { p1: { lastWatered: '2026-05-10' } }, heat, {
-    today: '2026-05-10',
+    today: '2026-05-11',
     horizonDays: 12,
   });
   assert.equal(events[0].ymd, '2026-05-12');
+});
+
+check('buildEvents：距离超过 3 天不参考天气', () => {
+  const rain = [{ precipitation: 30 }, { precipitation: 0 }, { precipitation: 0 }];
+  const slow = { ...manual, interval: { spring: 30, summer: 30, autumn: 30, winter: 30 } };
+  const events = buildEvents([slow], { p1: { lastWatered: '2026-05-10' } }, rain, {
+    today: '2026-05-10',
+    horizonDays: 60,
+  });
+  assert.equal(events[0].ymd, '2026-06-09');
+});
+
+check('nextEventYmd：距离远时不吃天气', () => {
+  const slow = { ...manual, interval: { spring: 30, summer: 30, autumn: 30, winter: 30 } };
+  const result = nextEventYmd(slow, '2026-05-10', 'spring', [{ precipitation: 30 }], '2026-05-10');
+  assert.equal(result.ymd, '2026-06-09');
+  assert.ok(result.reason.includes('未参考天气'));
 });
 
 const sample = {

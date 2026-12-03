@@ -192,6 +192,7 @@ function plantCard(plant) {
     start,
     seasonOfYmd(start),
     data.forecast,
+    data.today,
   );
 
   const card = document.createElement('article');
