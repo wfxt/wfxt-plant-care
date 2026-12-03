@@ -264,6 +264,16 @@ check('nextEventYmd：距离远时不吃天气', () => {
   assert.ok(result.reason.includes('未参考天气'));
 });
 
+check('buildEvents：逾期后当天再提醒', () => {
+  const events = buildEvents([manual], { p1: { lastWatered: '2026-05-01' } }, null, {
+    today: '2026-05-10',
+    horizonDays: 10,
+  });
+  assert.equal(events.length, 1);
+  assert.equal(events[0].ymd, '2026-05-10');
+  assert.ok(events[0].description.includes('已逾期 6 天'));
+});
+
 const sample = {
   uid: 'plant-p1-water-20260513@plant-care',
   plantId: 'p1',

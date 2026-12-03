@@ -155,6 +155,12 @@ export function nextEventYmd(plant, lastYmd, season, forecast, today = shanghaiT
   };
 }
 
+function diffDays(laterYmd, earlierYmd) {
+  const [y1, m1, d1] = String(laterYmd).split('-').map(Number);
+  const [y2, m2, d2] = String(earlierYmd).split('-').map(Number);
+  return Math.round((Date.UTC(y1, m1 - 1, d1) - Date.UTC(y2, m2 - 1, d2)) / DAY_MS);
+}
+
 function uidOf(plantId, type, ymd) {
   return `plant-${plantId}-${type}-${ymd.replace(/-/g, '')}@plant-care`;
 }
@@ -181,6 +187,9 @@ function makeEvent(plant, type, action, ymd, lastYmd, days, reason, extra = {}) 
   if (plant.note) lines.push(`备注：${plant.note}`);
   if (extra.nextFertilize !== undefined) {
     lines.push(`下次施肥：${extra.nextFertilize || '未设置'}`);
+  }
+  if (extra.overdueDays) {
+    lines.push(`状态：已逾期 ${extra.overdueDays} 天，请尽快处理`);
   }
   if (plant.wateringMode === 'self') {
     lines.push(...SELF_NOTES);
@@ -215,7 +224,7 @@ function addWaterLike(out, plant, type, action, lastYmd, baseOfSeason, lf, today
         days += adjust.delta;
         reason = adjust.reason;
       } else {
-        reason = '距离较远，未参考天气';
+        reason = '未参考天气';
       }
     }
 
@@ -224,6 +233,14 @@ function addWaterLike(out, plant, type, action, lastYmd, baseOfSeason, lf, today
       : '';
 
     const next = addDaysYmd(cursor, days);
+    if (next < today) {
+      out.push(makeEvent(plant, type, action, today, cursor, days, reason, {
+        daysNote: lightNote,
+        nextFertilize,
+        overdueDays: diffDays(today, next),
+      }));
+      break;
+    }
     if (next > end) break;
     if (next >= today) {
       out.push(makeEvent(plant, type, action, next, cursor, days, reason, {
@@ -302,7 +319,15 @@ export function buildEvents(plants, state, forecast, options = {}) {
         const next = addDaysYmd(cursor, fInterval);
         if (next > end) break;
         const month = Number(next.slice(5, 7));
-        if (next >= today && months.includes(month)) {
+        const allowed = months.includes(month);
+        if (next < today && allowed) {
+          events.push(makeEvent(plant, 'fertilize', '施肥', today, cursor, fInterval, '无（施肥不看天气）', {
+            nextFertilize: nextFertilizeYmd(plant, next, today),
+            overdueDays: diffDays(today, next),
+          }));
+          break;
+        }
+        if (next >= today && allowed) {
           events.push(makeEvent(plant, 'fertilize', '施肥', next, cursor, fInterval, '无（施肥不看天气）', {
             nextFertilize: nextFertilizeYmd(plant, next, today),
           }));
