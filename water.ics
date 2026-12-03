@@ -5,17 +5,17 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:浇花提醒
 BEGIN:VEVENT
-UID:plant-dragon-bone-water-20261231@plant-care
-DTSTAMP:20261231T010000Z
-DTSTART:20261231T010000Z
-DTEND:20261231T013000Z
+UID:plant-dragon-bone-water-20261225@plant-care
+DTSTAMP:20261225T010000Z
+DTSTART:20261225T010000Z
+DTEND:20261225T013000Z
 SUMMARY:💧 浇水：锦华巴西龙骨
 DESCRIPTION:植物：锦华巴西龙骨\n上次浇水：2026-12-02\n本次
- 间隔：29 天（光照系数 0.55：21→27 天）\n天气原因：耐
- 旱，顺延 2 天\n浇水方式：浇透（到盆底流出水为止），
- 不要只浇表面\n备注：土完全干透再浇：竹签插到盆底，
- 拔出是干的才浇；浇完倒掉托盘积水。冬季低温更少浇
- 。\n下次施肥：未设置
+ 间隔：23 天（光照系数 0.55：18→23 天）\n天气原因：距
+ 离较远，未参考天气\n浇水方式：浇透（到盆底流出水为
+ 止），不要只浇表面\n备注：土完全干透再浇：竹签插到
+ 盆底，拔出是干的才浇；浇完倒掉托盘积水。冬季低温
+ 更少浇。这盆不施肥。
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
@@ -23,17 +23,17 @@ DESCRIPTION:💧 浇水：锦华巴西龙骨
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plant-dragon-bone-water-20270127@plant-care
-DTSTAMP:20270127T010000Z
-DTSTART:20270127T010000Z
-DTEND:20270127T013000Z
+UID:plant-dragon-bone-water-20270117@plant-care
+DTSTAMP:20270117T010000Z
+DTSTART:20270117T010000Z
+DTEND:20270117T013000Z
 SUMMARY:💧 浇水：锦华巴西龙骨
-DESCRIPTION:植物：锦华巴西龙骨\n上次浇水：2026-12-31\n本次
- 间隔：27 天（光照系数 0.55：21→27 天）\n天气原因：无
+DESCRIPTION:植物：锦华巴西龙骨\n上次浇水：2026-12-25\n本次
+ 间隔：23 天（光照系数 0.55：18→23 天）\n天气原因：无
  （按固定间隔）\n浇水方式：浇透（到盆底流出水为止）
  ，不要只浇表面\n备注：土完全干透再浇：竹签插到盆底
  ，拔出是干的才浇；浇完倒掉托盘积水。冬季低温更少
- 浇。\n下次施肥：未设置
+ 浇。这盆不施肥。
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
