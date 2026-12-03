@@ -92,7 +92,8 @@ async function loadJson(path) {
     throw new Error(`${path} 读取失败（HTTP ${response.status}）`);
   }
   try {
-    return await response.json();
+    const text = await response.text();
+    return JSON.parse(text.replace(/^\uFEFF/, ''));
   } catch {
     throw new Error(`${path} 不是合法的 JSON`);
   }

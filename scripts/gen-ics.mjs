@@ -16,7 +16,7 @@ const ROOT = process.cwd();
 
 async function readJson(name) {
   const text = await readFile(path.join(ROOT, name), 'utf8');
-  return JSON.parse(text);
+  return JSON.parse(text.replace(/^\uFEFF/, ''));
 }
 
 async function main() {
