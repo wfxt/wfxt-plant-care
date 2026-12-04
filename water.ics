@@ -5,80 +5,17 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:浇花提醒
 BEGIN:VEVENT
-UID:plant-foxtail-fern-water-20261214@plant-care
-DTSTAMP:20261214T010000Z
-DTSTART:20261214T010000Z
-DTEND:20261214T013000Z
-SUMMARY:💧 浇水：狐尾天门冬
-DESCRIPTION:植物：狐尾天门冬\n上次浇水：2026-12-04\n本次间
- 隔：10 天（光照系数 0.55：8→10 天）\n天气原因：未参考
- 天气\n浇水方式：浇透（到盆底出水），倒掉托盘积水\n
- 备注：见干见湿：表土 2–3cm 干了再浇，浇到盆底出水
- ，倒掉托盘积水；怕涝，积水会黄叶。施肥：4–9 月每
- 月一次，现有龟背竹液体肥（成分未知）先按 1/2 稀释试
- 用。百科：天门冬科，肉质根，喜散射光，怕强光暴晒
- ；对猫狗有毒（家里无宠物）。\n下次施肥：2027-04-03
-BEGIN:VALARM
-TRIGGER:-PT30M
-ACTION:DISPLAY
-DESCRIPTION:💧 浇水：狐尾天门冬
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:plant-parlor-palm-water-20261216@plant-care
+UID:plant-foxtail-fern-water-20261216@plant-care
 DTSTAMP:20261216T010000Z
 DTSTART:20261216T010000Z
 DTEND:20261216T013000Z
-SUMMARY:💧 浇水：袖珍椰子
-DESCRIPTION:植物：袖珍椰子\n上次浇水：2026-12-04\n本次间隔
- ：12 天（光照系数 0.55：9→12 天）\n天气原因：未参考天
- 气\n浇水方式：浇透（到盆底出水），倒掉托盘积水\n备
- 注：保持微湿：表土 1–2cm 干了就浇，浇到盆底出水，
- 倒掉托盘积水，不要积水也不要干透。施肥：4–10 月每
- 月一次，现有龟背竹液体肥（成分未知）先按 1/2 稀释试
- 用。百科：棕榈科袖珍椰子，耐阴，怕强光直射；对猫
- 狗无毒。\n下次施肥：2027-04-03
-BEGIN:VALARM
-TRIGGER:-PT30M
-ACTION:DISPLAY
-DESCRIPTION:💧 浇水：袖珍椰子
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:plant-golden-crest-water-20261222@plant-care
-DTSTAMP:20261222T010000Z
-DTSTART:20261222T010000Z
-DTEND:20261222T013000Z
-SUMMARY:💧 浇水：小香松
-DESCRIPTION:植物：小香松\n上次浇水：2026-12-04\n本次间隔：
- 18 天（光照系数 0.55：14→18 天）\n天气原因：未参考天
- 气\n浇水方式：无底孔：沿盆边少量多次，盆底不能积水
- \n备注：见干见湿：表土 2cm 干透再浇；盆底无孔，沿盆
- 边少量多次浇，宁少勿多，盆底不能积水，建议尽快换
- 有孔盆。施肥：不施肥（盆栽香冠柏不喜大肥）。百科
- ：柏科香冠柏，自带柠檬香，喜光耐寒，缺光会徒长掉
- 叶。
-BEGIN:VALARM
-TRIGGER:-PT30M
-ACTION:DISPLAY
-DESCRIPTION:💧 浇水：小香松
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:plant-foxtail-fern-water-20261224@plant-care
-DTSTAMP:20261224T010000Z
-DTSTART:20261224T010000Z
-DTEND:20261224T013000Z
 SUMMARY:💧 浇水：狐尾天门冬
-DESCRIPTION:植物：狐尾天门冬\n上次浇水：2026-12-14\n本次间
- 隔：10 天（光照系数 0.55：8→10 天）\n天气原因：无（按
- 固定间隔）\n浇水方式：浇透（到盆底出水），倒掉托盘
- 积水\n备注：见干见湿：表土 2–3cm 干了再浇，浇到盆底
- 出水，倒掉托盘积水；怕涝，积水会黄叶。施肥：4–9 
- 月每月一次，现有龟背竹液体肥（成分未知）先按 1/2 稀
- 释试用。百科：天门冬科，肉质根，喜散射光，怕强光
- 暴晒；对猫狗有毒（家里无宠物）。\n下次施肥：2027-04-0
- 3
+DESCRIPTION:植物：狐尾天门冬\n上次浇水：2026-12-04\n本次间
+ 隔：12 天（光照系数 0.55：9→12 天）\n天气原因：未参考
+ 天气\n浇水方式：浇透（到盆底出水），倒掉托盘积水\n
+ 备注：见干见湿：表土 2–3cm 干透再浇透，倒掉积水；
+ 怕涝。4–9 月每月一次稀薄液肥。喜散射光；通风差，
+ 浇水后别闷着。\n下次施肥：2027-04-04
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
@@ -86,59 +23,53 @@ DESCRIPTION:💧 浇水：狐尾天门冬
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plant-dragon-bone-water-20261225@plant-care
+UID:plant-parlor-palm-water-20261217@plant-care
+DTSTAMP:20261217T010000Z
+DTSTART:20261217T010000Z
+DTEND:20261217T013000Z
+SUMMARY:💧 浇水：袖珍椰子
+DESCRIPTION:植物：袖珍椰子\n上次浇水：2026-12-04\n本次间隔
+ ：13 天（光照系数 0.55：10→13 天）\n天气原因：未参考
+ 天气\n浇水方式：浇透（到盆底出水），倒掉托盘积水\n
+ 备注：保持微湿：表土 1–2cm 干了浇透，倒掉积水。4–1
+ 0 月每月一次稀薄液肥。耐阴；通风差，注意别积水。\n
+ 下次施肥：2027-04-04
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:💧 浇水：袖珍椰子
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plant-golden-crest-water-20261225@plant-care
 DTSTAMP:20261225T010000Z
 DTSTART:20261225T010000Z
 DTEND:20261225T013000Z
-SUMMARY:💧 浇水：锦华巴西龙骨
-DESCRIPTION:植物：锦华巴西龙骨\n上次浇水：2026-12-02\n本次
- 间隔：23 天（光照系数 0.55：18→23 天）\n天气原因：未
- 参考天气\n浇水方式：浇透（到盆底流出水为止），不要
- 只浇表面\n备注：干透浇透：土完全干透（竹签插到底，
- 拔出是干的）再浇，一次浇到盆底出水，倒掉托盘积水
- ；冬季低温少浇。不施肥。百科：大戟科多肉植物，喜
- 强光、耐旱、怕积水，汁液有毒。
+SUMMARY:💧 浇水：小香松
+DESCRIPTION:植物：小香松\n上次浇水：2026-12-04\n本次间隔：
+ 21 天（光照系数 0.55：16→21 天）\n天气原因：未参考天
+ 气\n浇水方式：无底孔：沿盆边少量多次，盆底不能积水
+ \n备注：见干见湿：表土 2cm 干透再浇；无底孔，沿盆边
+ 少量多次，盆底不可积水。不施肥。喜光；通风差，务
+ 必控水。
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:💧 浇水：锦华巴西龙骨
+DESCRIPTION:💧 浇水：小香松
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plant-parlor-palm-water-20261228@plant-care
+UID:plant-foxtail-fern-water-20261228@plant-care
 DTSTAMP:20261228T010000Z
 DTSTART:20261228T010000Z
 DTEND:20261228T013000Z
-SUMMARY:💧 浇水：袖珍椰子
-DESCRIPTION:植物：袖珍椰子\n上次浇水：2026-12-16\n本次间隔
- ：12 天（光照系数 0.55：9→12 天）\n天气原因：无（按固
- 定间隔）\n浇水方式：浇透（到盆底出水），倒掉托盘积
- 水\n备注：保持微湿：表土 1–2cm 干了就浇，浇到盆底出
- 水，倒掉托盘积水，不要积水也不要干透。施肥：4–10 
- 月每月一次，现有龟背竹液体肥（成分未知）先按 1/2 稀
- 释试用。百科：棕榈科袖珍椰子，耐阴，怕强光直射；
- 对猫狗无毒。\n下次施肥：2027-04-03
-BEGIN:VALARM
-TRIGGER:-PT30M
-ACTION:DISPLAY
-DESCRIPTION:💧 浇水：袖珍椰子
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:plant-foxtail-fern-water-20270103@plant-care
-DTSTAMP:20270103T010000Z
-DTSTART:20270103T010000Z
-DTEND:20270103T013000Z
 SUMMARY:💧 浇水：狐尾天门冬
-DESCRIPTION:植物：狐尾天门冬\n上次浇水：2026-12-24\n本次间
- 隔：10 天（光照系数 0.55：8→10 天）\n天气原因：无（按
+DESCRIPTION:植物：狐尾天门冬\n上次浇水：2026-12-16\n本次间
+ 隔：12 天（光照系数 0.55：9→12 天）\n天气原因：无（按
  固定间隔）\n浇水方式：浇透（到盆底出水），倒掉托盘
- 积水\n备注：见干见湿：表土 2–3cm 干了再浇，浇到盆底
- 出水，倒掉托盘积水；怕涝，积水会黄叶。施肥：4–9 
- 月每月一次，现有龟背竹液体肥（成分未知）先按 1/2 稀
- 释试用。百科：天门冬科，肉质根，喜散射光，怕强光
- 暴晒；对猫狗有毒（家里无宠物）。\n下次施肥：2027-04-0
- 3
+ 积水\n备注：见干见湿：表土 2–3cm 干透再浇透，倒掉积
+ 水；怕涝。4–9 月每月一次稀薄液肥。喜散射光；通风
+ 差，浇水后别闷着。\n下次施肥：2027-04-04
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
@@ -146,79 +77,17 @@ DESCRIPTION:💧 浇水：狐尾天门冬
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plant-golden-crest-water-20270109@plant-care
-DTSTAMP:20270109T010000Z
-DTSTART:20270109T010000Z
-DTEND:20270109T013000Z
-SUMMARY:💧 浇水：小香松
-DESCRIPTION:植物：小香松\n上次浇水：2026-12-22\n本次间隔：
- 18 天（光照系数 0.55：14→18 天）\n天气原因：无（按固
- 定间隔）\n浇水方式：无底孔：沿盆边少量多次，盆底不
- 能积水\n备注：见干见湿：表土 2cm 干透再浇；盆底无孔
- ，沿盆边少量多次浇，宁少勿多，盆底不能积水，建议
- 尽快换有孔盆。施肥：不施肥（盆栽香冠柏不喜大肥）
- 。百科：柏科香冠柏，自带柠檬香，喜光耐寒，缺光会
- 徒长掉叶。
-BEGIN:VALARM
-TRIGGER:-PT30M
-ACTION:DISPLAY
-DESCRIPTION:💧 浇水：小香松
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:plant-parlor-palm-water-20270109@plant-care
-DTSTAMP:20270109T010000Z
-DTSTART:20270109T010000Z
-DTEND:20270109T013000Z
-SUMMARY:💧 浇水：袖珍椰子
-DESCRIPTION:植物：袖珍椰子\n上次浇水：2026-12-28\n本次间隔
- ：12 天（光照系数 0.55：9→12 天）\n天气原因：无（按固
- 定间隔）\n浇水方式：浇透（到盆底出水），倒掉托盘积
- 水\n备注：保持微湿：表土 1–2cm 干了就浇，浇到盆底出
- 水，倒掉托盘积水，不要积水也不要干透。施肥：4–10 
- 月每月一次，现有龟背竹液体肥（成分未知）先按 1/2 稀
- 释试用。百科：棕榈科袖珍椰子，耐阴，怕强光直射；
- 对猫狗无毒。\n下次施肥：2027-04-03
-BEGIN:VALARM
-TRIGGER:-PT30M
-ACTION:DISPLAY
-DESCRIPTION:💧 浇水：袖珍椰子
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:plant-foxtail-fern-water-20270113@plant-care
-DTSTAMP:20270113T010000Z
-DTSTART:20270113T010000Z
-DTEND:20270113T013000Z
-SUMMARY:💧 浇水：狐尾天门冬
-DESCRIPTION:植物：狐尾天门冬\n上次浇水：2027-01-03\n本次间
- 隔：10 天（光照系数 0.55：8→10 天）\n天气原因：无（按
- 固定间隔）\n浇水方式：浇透（到盆底出水），倒掉托盘
- 积水\n备注：见干见湿：表土 2–3cm 干了再浇，浇到盆底
- 出水，倒掉托盘积水；怕涝，积水会黄叶。施肥：4–9 
- 月每月一次，现有龟背竹液体肥（成分未知）先按 1/2 稀
- 释试用。百科：天门冬科，肉质根，喜散射光，怕强光
- 暴晒；对猫狗有毒（家里无宠物）。\n下次施肥：2027-04-0
- 3
-BEGIN:VALARM
-TRIGGER:-PT30M
-ACTION:DISPLAY
-DESCRIPTION:💧 浇水：狐尾天门冬
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:plant-dragon-bone-water-20270117@plant-care
-DTSTAMP:20270117T010000Z
-DTSTART:20270117T010000Z
-DTEND:20270117T013000Z
+UID:plant-dragon-bone-water-20261229@plant-care
+DTSTAMP:20261229T010000Z
+DTSTART:20261229T010000Z
+DTEND:20261229T013000Z
 SUMMARY:💧 浇水：锦华巴西龙骨
-DESCRIPTION:植物：锦华巴西龙骨\n上次浇水：2026-12-25\n本次
- 间隔：23 天（光照系数 0.55：18→23 天）\n天气原因：无
- （按固定间隔）\n浇水方式：浇透（到盆底流出水为止）
- ，不要只浇表面\n备注：干透浇透：土完全干透（竹签插
- 到底，拔出是干的）再浇，一次浇到盆底出水，倒掉托
- 盘积水；冬季低温少浇。不施肥。百科：大戟科多肉植
- 物，喜强光、耐旱、怕积水，汁液有毒。
+DESCRIPTION:植物：锦华巴西龙骨\n上次浇水：2026-12-02\n本次
+ 间隔：27 天（光照系数 0.55：21→27 天）\n天气原因：未
+ 参考天气\n浇水方式：浇透（到盆底出水），不要只浇表
+ 面\n备注：干透浇透：土完全干透（竹签插到底）再浇，
+ 浇到盆底出水，倒掉积水。不施肥。喜光耐旱；通风差
+ ，宁干勿湿。
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
@@ -226,19 +95,17 @@ DESCRIPTION:💧 浇水：锦华巴西龙骨
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plant-parlor-palm-water-20270121@plant-care
-DTSTAMP:20270121T010000Z
-DTSTART:20270121T010000Z
-DTEND:20270121T013000Z
+UID:plant-parlor-palm-water-20261230@plant-care
+DTSTAMP:20261230T010000Z
+DTSTART:20261230T010000Z
+DTEND:20261230T013000Z
 SUMMARY:💧 浇水：袖珍椰子
-DESCRIPTION:植物：袖珍椰子\n上次浇水：2027-01-09\n本次间隔
- ：12 天（光照系数 0.55：9→12 天）\n天气原因：无（按固
- 定间隔）\n浇水方式：浇透（到盆底出水），倒掉托盘积
- 水\n备注：保持微湿：表土 1–2cm 干了就浇，浇到盆底出
- 水，倒掉托盘积水，不要积水也不要干透。施肥：4–10 
- 月每月一次，现有龟背竹液体肥（成分未知）先按 1/2 稀
- 释试用。百科：棕榈科袖珍椰子，耐阴，怕强光直射；
- 对猫狗无毒。\n下次施肥：2027-04-03
+DESCRIPTION:植物：袖珍椰子\n上次浇水：2026-12-17\n本次间隔
+ ：13 天（光照系数 0.55：10→13 天）\n天气原因：无（按
+ 固定间隔）\n浇水方式：浇透（到盆底出水），倒掉托盘
+ 积水\n备注：保持微湿：表土 1–2cm 干了浇透，倒掉积水
+ 。4–10 月每月一次稀薄液肥。耐阴；通风差，注意别积
+ 水。\n下次施肥：2027-04-04
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
@@ -246,20 +113,17 @@ DESCRIPTION:💧 浇水：袖珍椰子
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plant-foxtail-fern-water-20270123@plant-care
-DTSTAMP:20270123T010000Z
-DTSTART:20270123T010000Z
-DTEND:20270123T013000Z
+UID:plant-foxtail-fern-water-20270109@plant-care
+DTSTAMP:20270109T010000Z
+DTSTART:20270109T010000Z
+DTEND:20270109T013000Z
 SUMMARY:💧 浇水：狐尾天门冬
-DESCRIPTION:植物：狐尾天门冬\n上次浇水：2027-01-13\n本次间
- 隔：10 天（光照系数 0.55：8→10 天）\n天气原因：无（按
+DESCRIPTION:植物：狐尾天门冬\n上次浇水：2026-12-28\n本次间
+ 隔：12 天（光照系数 0.55：9→12 天）\n天气原因：无（按
  固定间隔）\n浇水方式：浇透（到盆底出水），倒掉托盘
- 积水\n备注：见干见湿：表土 2–3cm 干了再浇，浇到盆底
- 出水，倒掉托盘积水；怕涝，积水会黄叶。施肥：4–9 
- 月每月一次，现有龟背竹液体肥（成分未知）先按 1/2 稀
- 释试用。百科：天门冬科，肉质根，喜散射光，怕强光
- 暴晒；对猫狗有毒（家里无宠物）。\n下次施肥：2027-04-0
- 3
+ 积水\n备注：见干见湿：表土 2–3cm 干透再浇透，倒掉积
+ 水；怕涝。4–9 月每月一次稀薄液肥。喜散射光；通风
+ 差，浇水后别闷着。\n下次施肥：2027-04-04
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
@@ -267,23 +131,111 @@ DESCRIPTION:💧 浇水：狐尾天门冬
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plant-golden-crest-water-20270127@plant-care
-DTSTAMP:20270127T010000Z
-DTSTART:20270127T010000Z
-DTEND:20270127T013000Z
+UID:plant-parlor-palm-water-20270112@plant-care
+DTSTAMP:20270112T010000Z
+DTSTART:20270112T010000Z
+DTEND:20270112T013000Z
+SUMMARY:💧 浇水：袖珍椰子
+DESCRIPTION:植物：袖珍椰子\n上次浇水：2026-12-30\n本次间隔
+ ：13 天（光照系数 0.55：10→13 天）\n天气原因：无（按
+ 固定间隔）\n浇水方式：浇透（到盆底出水），倒掉托盘
+ 积水\n备注：保持微湿：表土 1–2cm 干了浇透，倒掉积水
+ 。4–10 月每月一次稀薄液肥。耐阴；通风差，注意别积
+ 水。\n下次施肥：2027-04-04
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:💧 浇水：袖珍椰子
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plant-golden-crest-water-20270115@plant-care
+DTSTAMP:20270115T010000Z
+DTSTART:20270115T010000Z
+DTEND:20270115T013000Z
 SUMMARY:💧 浇水：小香松
-DESCRIPTION:植物：小香松\n上次浇水：2027-01-09\n本次间隔：
- 18 天（光照系数 0.55：14→18 天）\n天气原因：无（按固
+DESCRIPTION:植物：小香松\n上次浇水：2026-12-25\n本次间隔：
+ 21 天（光照系数 0.55：16→21 天）\n天气原因：无（按固
  定间隔）\n浇水方式：无底孔：沿盆边少量多次，盆底不
- 能积水\n备注：见干见湿：表土 2cm 干透再浇；盆底无孔
- ，沿盆边少量多次浇，宁少勿多，盆底不能积水，建议
- 尽快换有孔盆。施肥：不施肥（盆栽香冠柏不喜大肥）
- 。百科：柏科香冠柏，自带柠檬香，喜光耐寒，缺光会
- 徒长掉叶。
+ 能积水\n备注：见干见湿：表土 2cm 干透再浇；无底孔，
+ 沿盆边少量多次，盆底不可积水。不施肥。喜光；通风
+ 差，务必控水。
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
 DESCRIPTION:💧 浇水：小香松
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plant-foxtail-fern-water-20270121@plant-care
+DTSTAMP:20270121T010000Z
+DTSTART:20270121T010000Z
+DTEND:20270121T013000Z
+SUMMARY:💧 浇水：狐尾天门冬
+DESCRIPTION:植物：狐尾天门冬\n上次浇水：2027-01-09\n本次间
+ 隔：12 天（光照系数 0.55：9→12 天）\n天气原因：无（按
+ 固定间隔）\n浇水方式：浇透（到盆底出水），倒掉托盘
+ 积水\n备注：见干见湿：表土 2–3cm 干透再浇透，倒掉积
+ 水；怕涝。4–9 月每月一次稀薄液肥。喜散射光；通风
+ 差，浇水后别闷着。\n下次施肥：2027-04-04
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:💧 浇水：狐尾天门冬
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plant-dragon-bone-water-20270125@plant-care
+DTSTAMP:20270125T010000Z
+DTSTART:20270125T010000Z
+DTEND:20270125T013000Z
+SUMMARY:💧 浇水：锦华巴西龙骨
+DESCRIPTION:植物：锦华巴西龙骨\n上次浇水：2026-12-29\n本次
+ 间隔：27 天（光照系数 0.55：21→27 天）\n天气原因：无
+ （按固定间隔）\n浇水方式：浇透（到盆底出水），不要
+ 只浇表面\n备注：干透浇透：土完全干透（竹签插到底）
+ 再浇，浇到盆底出水，倒掉积水。不施肥。喜光耐旱；
+ 通风差，宁干勿湿。
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:💧 浇水：锦华巴西龙骨
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plant-parlor-palm-water-20270125@plant-care
+DTSTAMP:20270125T010000Z
+DTSTART:20270125T010000Z
+DTEND:20270125T013000Z
+SUMMARY:💧 浇水：袖珍椰子
+DESCRIPTION:植物：袖珍椰子\n上次浇水：2027-01-12\n本次间隔
+ ：13 天（光照系数 0.55：10→13 天）\n天气原因：无（按
+ 固定间隔）\n浇水方式：浇透（到盆底出水），倒掉托盘
+ 积水\n备注：保持微湿：表土 1–2cm 干了浇透，倒掉积水
+ 。4–10 月每月一次稀薄液肥。耐阴；通风差，注意别积
+ 水。\n下次施肥：2027-04-04
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:💧 浇水：袖珍椰子
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:plant-foxtail-fern-water-20270202@plant-care
+DTSTAMP:20270202T010000Z
+DTSTART:20270202T010000Z
+DTEND:20270202T013000Z
+SUMMARY:💧 浇水：狐尾天门冬
+DESCRIPTION:植物：狐尾天门冬\n上次浇水：2027-01-21\n本次间
+ 隔：12 天（光照系数 0.55：9→12 天）\n天气原因：无（按
+ 固定间隔）\n浇水方式：浇透（到盆底出水），倒掉托盘
+ 积水\n备注：见干见湿：表土 2–3cm 干透再浇透，倒掉积
+ 水；怕涝。4–9 月每月一次稀薄液肥。喜散射光；通风
+ 差，浇水后别闷着。\n下次施肥：2027-04-04
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:💧 浇水：狐尾天门冬
 END:VALARM
 END:VEVENT
 END:VCALENDAR
