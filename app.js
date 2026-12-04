@@ -269,6 +269,11 @@ function lightFactor() {
   return Number.isFinite(value) ? value : 1;
 }
 
+function reminderHour() {
+  const value = Number(data.env && data.env.reminderHour);
+  return Number.isFinite(value) ? value : 19;
+}
+
 function isYmd(value) {
   return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
 }
@@ -343,7 +348,7 @@ function onDownloadIcs() {
       horizonDays: HORIZON_DAYS,
       lightFactor: lightFactor(),
     });
-    const ics = buildICS(events);
+    const ics = buildICS(events, { startHour: reminderHour() });
     const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');

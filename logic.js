@@ -357,9 +357,9 @@ function escText(value) {
     .replace(/;/g, '\\;');
 }
 
-function icsTime(ymd, addMinutes) {
+function icsTime(ymd, startHour, addMinutes) {
   const [y, m, d] = String(ymd).split('-').map(Number);
-  const dt = new Date(Date.UTC(y, m - 1, d, 1, 0, 0) + addMinutes * 60000);
+  const dt = new Date(Date.UTC(y, m - 1, d, Number(startHour) - 8, 0, 0) + addMinutes * 60000);
   return `${dt.getUTCFullYear()}${pad2(dt.getUTCMonth() + 1)}${pad2(dt.getUTCDate())}T${pad2(dt.getUTCHours())}${pad2(dt.getUTCMinutes())}${pad2(dt.getUTCSeconds())}Z`;
 }
 
@@ -391,7 +391,8 @@ function foldLine(line) {
   return chunks.join('\r\n ');
 }
 
-export function buildICS(events) {
+export function buildICS(events, options = {}) {
+  const startHour = Number.isFinite(Number(options.startHour)) ? Number(options.startHour) : 9;
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -402,14 +403,14 @@ export function buildICS(events) {
   ];
 
   for (const event of Array.isArray(events) ? events : []) {
-    const start = icsTime(event.ymd, 0);
+    const start = icsTime(event.ymd, startHour, 0);
     const summary = escText(event.summary);
     lines.push(
       'BEGIN:VEVENT',
       `UID:${event.uid}`,
       `DTSTAMP:${start}`,
       `DTSTART:${start}`,
-      `DTEND:${icsTime(event.ymd, 30)}`,
+      `DTEND:${icsTime(event.ymd, startHour, 30)}`,
       `SUMMARY:${summary}`,
       `DESCRIPTION:${escText(event.description)}`,
       'BEGIN:VALARM',

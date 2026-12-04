@@ -29,6 +29,9 @@ async function main() {
   const lightFactor = env && Number.isFinite(Number(env.lightFactor))
     ? Number(env.lightFactor)
     : 1;
+  const startHour = env && Number.isFinite(Number(env.reminderHour))
+    ? Number(env.reminderHour)
+    : 19;
 
   let forecast = null;
   try {
@@ -44,7 +47,7 @@ async function main() {
     lightFactor,
   });
 
-  const ics = buildICS(events);
+  const ics = buildICS(events, { startHour });
   await writeFile(path.join(ROOT, 'water.ics'), ics, 'utf8');
 
   console.log(`[gen-ics] ${today}：生成 ${events.length} 条事件，写入 water.ics（天气：${forecast ? '已获取' : '无，按 null 处理'}）。`);

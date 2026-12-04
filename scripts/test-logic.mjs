@@ -298,6 +298,12 @@ check('buildICS：结构、UTC 时间、DTEND 加 30 分钟', () => {
   assert.ok(ics.includes('ACTION:DISPLAY\r\n'));
 });
 
+check('buildICS：可配置提醒时间（19 点 → 11:00Z）', () => {
+  const ics = buildICS([sample], { startHour: 19 });
+  assert.ok(ics.includes('DTSTART:20260513T110000Z'));
+  assert.ok(ics.includes('DTEND:20260513T113000Z'));
+});
+
 check('buildICS：逗号、分号、换行转义，行尾只有 CRLF', () => {
   const escSample = { ...sample, description: 'a,b;c\nd' };
   const ics = buildICS([escSample]);
