@@ -33,6 +33,93 @@
       "fertileInterval": null,
       "encyclopedia": null,
       "archived": false
+    },
+    {
+      "id": "foxtail-fern",
+      "name": "狐尾天门冬",
+      "species": "Asparagus densiflorus 'Myersii'",
+      "wateringMode": "manual",
+      "interval": {
+        "spring": 7,
+        "summer": 4,
+        "autumn": 7,
+        "winter": 8
+      },
+      "checkInterval": null,
+      "droughtTolerant": true,
+      "pot": "商家配盆（有底孔）",
+      "soil": "商家配土（成分未知）",
+      "location": "卧室窗边",
+      "note": "见干见湿：表土 2–3cm 干了再浇，浇到盆底出水，倒掉托盘积水；怕涝，积水会黄叶。施肥：4–9 月每月一次稀释液肥（现有龟背竹肥可先稀释一半用）。百科：天门冬科，肉质根，喜散射光，怕强光暴晒；对猫狗有毒。",
+      "waterMethod": "浇透（到盆底出水），倒掉托盘积水",
+      "toxic": true,
+      "fertileMonths": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "fertileInterval": 30,
+      "encyclopedia": null,
+      "archived": false
+    },
+    {
+      "id": "golden-crest",
+      "name": "小香松",
+      "species": "Cupressus macrocarpa 'Goldcrest'（香冠柏）",
+      "wateringMode": "manual",
+      "interval": {
+        "spring": 6,
+        "summer": 4,
+        "autumn": 6,
+        "winter": 14
+      },
+      "checkInterval": null,
+      "droughtTolerant": false,
+      "pot": "无底孔盆（建议换有孔盆）",
+      "soil": "商家配土（成分未知，需疏松透气）",
+      "location": "卧室（距窗约 1.5 米）",
+      "note": "见干见湿：表土 2cm 干透再浇；盆底无孔，沿盆边少量多次浇，宁少勿多，盆底不能积水，建议尽快换有孔盆。施肥：不施肥（盆栽香冠柏不喜大肥）。百科：柏科香冠柏，自带柠檬香，喜光耐寒，缺光会徒长掉叶。",
+      "waterMethod": "无底孔：沿盆边少量多次，盆底不能积水",
+      "toxic": null,
+      "fertileMonths": [],
+      "fertileInterval": null,
+      "encyclopedia": null,
+      "archived": false
+    },
+    {
+      "id": "parlor-palm",
+      "name": "袖珍椰子",
+      "species": "Chamaedorea elegans",
+      "wateringMode": "manual",
+      "interval": {
+        "spring": 7,
+        "summer": 5,
+        "autumn": 7,
+        "winter": 10
+      },
+      "checkInterval": null,
+      "droughtTolerant": false,
+      "pot": "商家配盆（有底孔）",
+      "soil": "商家配土（成分未知）",
+      "location": "卧室（距窗约 3 米）",
+      "note": "保持微湿：表土 1–2cm 干了就浇，浇到盆底出水，倒掉托盘积水，不要积水也不要干透。施肥：4–10 月每月一次稀释液肥（现有龟背竹肥可先稀释一半用）。百科：棕榈科袖珍椰子，耐阴，怕强光直射；对猫狗无毒。",
+      "waterMethod": "浇透（到盆底出水），倒掉托盘积水",
+      "toxic": false,
+      "fertileMonths": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "fertileInterval": 30,
+      "encyclopedia": null,
+      "archived": false
     }
   ]
 }
