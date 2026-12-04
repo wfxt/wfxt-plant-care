@@ -211,7 +211,10 @@ function plantCard(plant) {
   addRow(rows, isSelf ? '上次检查' : '上次浇水', isYmd(last) ? last : '暂无记录');
   addRow(rows, '下次', next.ymd || '—');
   addRow(rows, '间隔', intervalText(plant));
+  if (plant.pot) addRow(rows, '盆', plant.pot);
   if (plant.waterMethod) addRow(rows, '浇水方式', plant.waterMethod);
+  if (plant.soil) addRow(rows, '配土', plant.soil);
+  if (plant.fertilizerNote) addRow(rows, '肥料', plant.fertilizerNote);
   addRow(rows, '备注', plant.note || '—');
 
   card.append(name, location, rows);
