@@ -151,6 +151,31 @@
       "fertileInterval": null,
       "encyclopedia": null,
       "archived": false
+    },
+    {
+      "id": "snake-plant",
+      "name": "白玉虎皮兰",
+      "species": "Sansevieria trifasciata（虎皮兰）",
+      "wateringMode": "manual",
+      "interval": {
+        "spring": 16,
+        "summer": 12,
+        "autumn": 16,
+        "winter": 24
+      },
+      "checkInterval": null,
+      "droughtTolerant": true,
+      "pot": "小盆（桌面大小，有底孔）",
+      "soil": "商家配土（成分未知）",
+      "location": "卧室（距窗约 1.5 米）",
+      "note": "干透浇透：土完全干透（竹签插到底）再浇，浇到盆底出水，倒掉积水。不施肥。耐阴；通风差、晚上浇完开门通风。百科：天门冬科虎皮兰，极耐旱怕涝，低温少浇。",
+      "waterMethod": "浇透（到盆底出水），土完全干透再浇",
+      "toxic": true,
+      "fertilizerNote": "",
+      "fertileMonths": [],
+      "fertileInterval": null,
+      "encyclopedia": null,
+      "archived": false
     }
   ]
 }
