@@ -126,6 +126,31 @@
       "fertileInterval": 30,
       "encyclopedia": null,
       "archived": false
+    },
+    {
+      "id": "fairy-castle",
+      "name": "万重山",
+      "species": "Cereus 'Fairy Castle'（山影拳）",
+      "wateringMode": "manual",
+      "interval": {
+        "spring": 14,
+        "summer": 10,
+        "autumn": 14,
+        "winter": 24
+      },
+      "checkInterval": null,
+      "droughtTolerant": true,
+      "pot": "小盆（桌面大小，有底孔）",
+      "soil": "商家配土（颗粒土，成分未知）",
+      "location": "卧室窗边",
+      "note": "干透浇透：土完全干透（竹签插到底）再浇，浇到盆底出水，倒掉积水。不施肥（换盆时少量基肥即可）。喜强光；通风差、晚上浇完开门通风。百科：仙人掌科山影拳，耐旱怕涝，缺光会徒长。",
+      "waterMethod": "浇透（到盆底出水），土完全干透再浇",
+      "toxic": false,
+      "fertilizerNote": "",
+      "fertileMonths": [],
+      "fertileInterval": null,
+      "encyclopedia": null,
+      "archived": false
     }
   ]
 }
