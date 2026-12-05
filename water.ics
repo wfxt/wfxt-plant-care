@@ -115,6 +115,25 @@ DESCRIPTION:💧 浇水：袖珍椰子
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:plant-fairy-castle-water-20270103@plant-care
+DTSTAMP:20270103T110000Z
+DTSTART:20270103T110000Z
+DTEND:20270103T113000Z
+SUMMARY:💧 浇水：万重山
+DESCRIPTION:植物：万重山\n上次浇水：2026-12-03\n本次间隔：
+ 31 天（光照系数 0.55：24→31 天）\n天气原因：未参考天
+ 气\n浇水方式：浇透（到盆底出水），土完全干透再浇\n
+ 备注：干透浇透：土完全干透（竹签插到底）再浇，浇
+ 到盆底出水，倒掉积水。不施肥（换盆时少量基肥即可
+ ）。喜强光；通风差、晚上浇完开门通风。百科：仙人
+ 掌科山影拳，耐旱怕涝，缺光会徒长。
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:💧 浇水：万重山
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:plant-foxtail-fern-water-20270109@plant-care
 DTSTAMP:20270109T110000Z
 DTSTART:20270109T110000Z
