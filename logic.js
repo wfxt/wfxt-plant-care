@@ -391,8 +391,12 @@ function foldLine(line) {
   return chunks.join('\r\n ');
 }
 
+function icsDate(ymd) {
+  return String(ymd).replace(/-/g, '');
+}
+
 export function buildICS(events, options = {}) {
-  const startHour = Number.isFinite(Number(options.startHour)) ? Number(options.startHour) : 9;
+  const startHour = Number.isFinite(Number(options.startHour)) ? Number(options.startHour) : 19;
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -403,18 +407,18 @@ export function buildICS(events, options = {}) {
   ];
 
   for (const event of Array.isArray(events) ? events : []) {
-    const start = icsTime(event.ymd, startHour, 0);
+    const stamp = icsTime(event.ymd, startHour, 0);
     const summary = escText(event.summary);
     lines.push(
       'BEGIN:VEVENT',
       `UID:${event.uid}`,
-      `DTSTAMP:${start}`,
-      `DTSTART:${start}`,
-      `DTEND:${icsTime(event.ymd, startHour, 30)}`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${icsDate(event.ymd)}`,
+      `DTEND;VALUE=DATE:${icsDate(addDaysYmd(event.ymd, 1))}`,
       `SUMMARY:${summary}`,
       `DESCRIPTION:${escText(event.description)}`,
       'BEGIN:VALARM',
-      'TRIGGER:-PT30M',
+      `TRIGGER;VALUE=DATE-TIME:${icsTime(event.ymd, startHour, -30)}`,
       'ACTION:DISPLAY',
       `DESCRIPTION:${summary}`,
       'END:VALARM',
@@ -424,6 +428,52 @@ export function buildICS(events, options = {}) {
 
   lines.push('END:VCALENDAR');
   return lines.map(foldLine).join('\r\n') + '\r\n';
+}
+
+function unescapeIcsText(value) {
+  return String(value)
+    .replace(/\\n/g, '\n')
+    .replace(/\\,/g, ',')
+    .replace(/\\;/g, ';')
+    .replace(/\\\\/g, '\\');
+}
+
+export function parseICS(text) {
+  const unfolded = String(text || '')
+    .replace(/\r\n[ \t]/g, '')
+    .replace(/\n[ \t]/g, '');
+  const lines = unfolded.split(/\r?\n/);
+  const events = [];
+  let current = null;
+
+  for (const line of lines) {
+    if (line === 'BEGIN:VEVENT') {
+      current = [];
+    } else if (line === 'END:VEVENT') {
+      if (current) {
+        const uidLine = current.find((item) => item.startsWith('UID:'));
+        const match = uidLine
+          && uidLine.slice(4).match(/^plant-(.+)-(water|refill|fertilize)-(\d{8})@plant-care$/);
+        if (match) {
+          const summaryLine = current.find((item) => item.startsWith('SUMMARY:')) || '';
+          const descriptionLine = current.find((item) => item.startsWith('DESCRIPTION:')) || '';
+          events.push({
+            uid: uidLine.slice(4),
+            plantId: match[1],
+            type: match[2],
+            ymd: `${match[3].slice(0, 4)}-${match[3].slice(4, 6)}-${match[3].slice(6, 8)}`,
+            summary: unescapeIcsText(summaryLine.slice('SUMMARY:'.length)),
+            description: unescapeIcsText(descriptionLine.slice('DESCRIPTION:'.length)),
+          });
+        }
+      }
+      current = null;
+    } else if (current) {
+      current.push(line);
+    }
+  }
+
+  return events;
 }
 
 // Open-Meteo 免费、免 key、支持跨域；湿度申请了但暂未使用（保持接口原样）。

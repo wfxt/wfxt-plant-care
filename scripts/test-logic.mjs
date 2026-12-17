@@ -10,6 +10,7 @@ import {
   nextEventYmd,
   buildEvents,
   buildICS,
+  parseICS,
   fetchForecast,
 } from '../logic.js';
 
@@ -283,25 +284,37 @@ const sample = {
   description: '植物：绿萝\n上次浇水：2026-05-10\n调整：未来 3 天累计降雨 26mm，顺延 4 天，注意通风；别积水',
 };
 
-check('buildICS：结构、UTC 时间、DTEND 加 30 分钟', () => {
+check('buildICS：全天事件、DTSTAMP、绝对提醒时间', () => {
   const ics = buildICS([sample]);
   assert.ok(ics.startsWith('BEGIN:VCALENDAR\r\n'));
   assert.ok(ics.endsWith('END:VCALENDAR\r\n'));
   assert.ok(ics.includes('BEGIN:VEVENT\r\n'));
   assert.ok(ics.includes('UID:plant-p1-water-20260513@plant-care\r\n'));
-  assert.ok(ics.includes('DTSTAMP:20260513T010000Z\r\n'));
-  assert.ok(ics.includes('DTSTART:20260513T010000Z\r\n'));
-  assert.ok(ics.includes('DTEND:20260513T013000Z\r\n'));
+  assert.ok(ics.includes('DTSTAMP:20260513T110000Z\r\n'));
+  assert.ok(ics.includes('DTSTART;VALUE=DATE:20260513\r\n'));
+  assert.ok(ics.includes('DTEND;VALUE=DATE:20260514\r\n'));
   assert.ok(ics.includes('SUMMARY:💧 浇水：绿萝\r\n'));
   assert.ok(ics.includes('BEGIN:VALARM\r\n'));
-  assert.ok(ics.includes('TRIGGER:-PT30M\r\n'));
+  assert.ok(ics.includes('TRIGGER;VALUE=DATE-TIME:20260513T103000Z\r\n'));
   assert.ok(ics.includes('ACTION:DISPLAY\r\n'));
 });
 
-check('buildICS：可配置提醒时间（19 点 → 11:00Z）', () => {
-  const ics = buildICS([sample], { startHour: 19 });
-  assert.ok(ics.includes('DTSTART:20260513T110000Z'));
-  assert.ok(ics.includes('DTEND:20260513T113000Z'));
+check('buildICS：可配置提醒时间（9 点 → 00:30Z）', () => {
+  const ics = buildICS([sample], { startHour: 9 });
+  assert.ok(ics.includes('DTSTAMP:20260513T010000Z'));
+  assert.ok(ics.includes('TRIGGER;VALUE=DATE-TIME:20260513T003000Z'));
+});
+
+check('parseICS：从 ICS 还原事件（与写入一致）', () => {
+  const ics = buildICS([sample]);
+  const parsed = parseICS(ics);
+  assert.equal(parsed.length, 1);
+  assert.equal(parsed[0].uid, sample.uid);
+  assert.equal(parsed[0].plantId, 'p1');
+  assert.equal(parsed[0].type, 'water');
+  assert.equal(parsed[0].ymd, '2026-05-13');
+  assert.equal(parsed[0].summary, sample.summary);
+  assert.equal(parsed[0].description, sample.description);
 });
 
 check('buildICS：逗号、分号、换行转义，行尾只有 CRLF', () => {

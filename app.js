@@ -1,15 +1,14 @@
-// app.js —— 视图 + 日历 + 记录写入：加载 plants.json / state.json 和 Open-Meteo 天气，
+// app.js —— 视图 + 日历 + 记录写入：加载 plants.json / state.json，并以 Actions 生成的 water.ics 为准。
 // 渲染今日、植物、记录三个页面；设置页保存 GitHub 配置，记录页把 state.json 写回仓库。
-// 写入只走记录页的 ghPut（GitHub Contents API）；本轮不接 AI。
-// 依赖 ./logic.js：shanghaiToday、seasonOfYmd、nextEventYmd、buildEvents、buildICS、fetchForecast。
+// 今日页和植物页的日期直接解析 water.ics，保证与手机日历一致。
+// 依赖 ./logic.js：shanghaiToday、addDaysYmd、seasonOfYmd、nextEventYmd、parseICS。
 
 import {
   shanghaiToday,
+  addDaysYmd,
   seasonOfYmd,
   nextEventYmd,
-  buildEvents,
-  buildICS,
-  fetchForecast,
+  parseICS,
 } from './logic.js';
 
 const TABS = ['today', 'plants', 'records', 'settings'];
@@ -29,7 +28,7 @@ const data = {
   plants: [],
   env: null,
   records: {},
-  forecast: null,
+  events: [],
   today: shanghaiToday(),
 };
 
@@ -58,9 +57,10 @@ async function init() {
   setupRecords();
 
   try {
-    const [plantsDoc, stateDoc] = await Promise.all([
+    const [plantsDoc, stateDoc, icsText] = await Promise.all([
       loadJson('./plants.json'),
       loadJson('./state.json'),
+      loadText('./water.ics'),
     ]);
 
     if (!plantsDoc || !Array.isArray(plantsDoc.plants)) {
@@ -70,9 +70,7 @@ async function init() {
     data.plants = plantsDoc.plants;
     data.env = plantsDoc.env && typeof plantsDoc.env === 'object' ? plantsDoc.env : null;
     data.records = stateDoc && typeof stateDoc === 'object' && !Array.isArray(stateDoc) ? stateDoc : {};
-
-    els.todayList.replaceChildren(note('正在读取天气……'));
-    data.forecast = await fetchForecast(data.env);
+    data.events = parseICS(icsText);
 
     renderToday();
     renderPlants();
@@ -99,12 +97,17 @@ async function loadJson(path) {
   }
 }
 
+async function loadText(path) {
+  const response = await fetch(`${path}?t=${Date.now()}`, { cache: 'no-store' });
+  if (!response.ok) {
+    throw new Error(`${path} 读取失败（HTTP ${response.status}）`);
+  }
+  return response.text();
+}
+
 function renderToday() {
-  const events = buildEvents(data.plants, data.records, data.forecast, {
-    today: data.today,
-    horizonDays: 2,
-    lightFactor: lightFactor(),
-  });
+  const end = addDaysYmd(data.today, 2);
+  const events = data.events.filter((event) => event.ymd >= data.today && event.ymd <= end);
 
   els.todayList.replaceChildren();
 
@@ -187,13 +190,10 @@ function plantCard(plant) {
   const isSelf = plant.wateringMode === 'self';
   const last = isSelf ? record.lastChecked : record.lastWatered;
   const start = isYmd(last) ? last : data.today;
-  const next = nextEventYmd(
-    { ...plant, lightFactor: lightFactor() },
-    start,
-    seasonOfYmd(start),
-    data.forecast,
-    data.today,
-  );
+  const scheduled = data.events.find((event) => event.plantId === plant.id);
+  const next = scheduled
+    ? { ymd: scheduled.ymd }
+    : nextEventYmd({ ...plant, lightFactor: lightFactor() }, start, seasonOfYmd(start), null, data.today);
 
   const card = document.createElement('article');
   card.className = 'card';
@@ -269,11 +269,6 @@ function lightFactor() {
   return Number.isFinite(value) ? value : 1;
 }
 
-function reminderHour() {
-  const value = Number(data.env && data.env.reminderHour);
-  return Number.isFinite(value) ? value : 19;
-}
-
 function isYmd(value) {
   return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
 }
@@ -325,8 +320,6 @@ function applyTab() {
   }
 }
 
-const HORIZON_DAYS = 59; // 含今天共 60 天
-
 function setupCalendar() {
   els.subscribeUrl.textContent = subscribeUrlText();
   els.downloadIcs.disabled = false;
@@ -341,14 +334,9 @@ function subscribeUrlText() {
   return `${location.origin}${path}water.ics`;
 }
 
-function onDownloadIcs() {
+async function onDownloadIcs() {
   try {
-    const events = buildEvents(data.plants, data.records, data.forecast, {
-      today: data.today,
-      horizonDays: HORIZON_DAYS,
-      lightFactor: lightFactor(),
-    });
-    const ics = buildICS(events, { startHour: reminderHour() });
+    const ics = await loadText('./water.ics');
     const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -358,9 +346,9 @@ function onDownloadIcs() {
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
-    setCalendarStatus(`已生成 water.ics，共 ${events.length} 个事件。`);
+    setCalendarStatus(`已下载 water.ics（${parseICS(ics).length} 条事件）。`);
   } catch (error) {
-    setCalendarStatus(`生成失败：${error && error.message ? error.message : '未知错误'}`);
+    setCalendarStatus(`下载失败：${error && error.message ? error.message : '未知错误'}`);
   }
 }
 
