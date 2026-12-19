@@ -212,7 +212,7 @@ function plantCard(plant) {
   addRow(rows, '下次', next.ymd || '—');
   addRow(rows, '间隔', intervalText(plant));
   if (plant.pot) addRow(rows, '盆', plant.pot);
-  if (plant.waterMethod) addRow(rows, '浇水方式', plant.waterMethod);
+  if (plant.waterMethod) addRow(rows, '浇水法', plant.waterMethod);
   if (plant.soil) addRow(rows, '配土', plant.soil);
   if (plant.fertilizerNote) addRow(rows, '肥料', plant.fertilizerNote);
   addRow(rows, '备注', plant.note || '—');

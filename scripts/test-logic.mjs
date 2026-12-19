@@ -177,6 +177,16 @@ check('buildEvents：基本事件与字段', () => {
   assert.equal(first.summary, '💧 浇水：绿萝');
 });
 
+check('buildEvents：浇水标题带浇水法', () => {
+  const withMethod = { ...manual, waterMethod: '慢浇透' };
+  const events = buildEvents([withMethod], { p1: { lastWatered: '2026-05-10' } }, null, {
+    today: '2026-05-10',
+    horizonDays: 5,
+  });
+  assert.equal(events[0].summary, '💧 浇水：绿萝（慢浇透）');
+  assert.ok(events[0].description.includes('浇水法：慢浇透'));
+});
+
 check('buildEvents：uid 稳定可复现且不重复', () => {
   const a = buildEvents([manual], { p1: { lastWatered: '2026-05-10' } }, null, {
     today: '2026-05-10',

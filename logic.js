@@ -183,7 +183,7 @@ function makeEvent(plant, type, action, ymd, lastYmd, days, reason, extra = {}) 
     `本次间隔：${days} 天${extra.daysNote || ''}`,
     `天气原因：${weatherReason}`,
   ];
-  if (plant.waterMethod) lines.push(`浇水方式：${plant.waterMethod}`);
+  if (plant.waterMethod) lines.push(`浇水法：${plant.waterMethod}`);
   if (plant.note) lines.push(`备注：${plant.note}`);
   if (extra.nextFertilize !== undefined) {
     lines.push(`下次施肥：${extra.nextFertilize || '未设置'}`);
@@ -200,7 +200,7 @@ function makeEvent(plant, type, action, ymd, lastYmd, days, reason, extra = {}) 
     plantId: plant.id,
     type,
     ymd,
-    summary: `${TYPE_EMOJI[type]} ${action}：${label}`,
+    summary: `${TYPE_EMOJI[type]} ${action}：${label}${type === 'water' && plant.waterMethod ? `（${plant.waterMethod}）` : ''}`,
     description: lines.join('\n'),
   };
 }
