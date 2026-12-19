@@ -95,11 +95,11 @@ export function weatherAdjust(days, forecast, plant = {}) {
     const rain = daily.precipitation.reduce((sum, value) => sum + (Number(value) || 0), 0);
 
     if (rain >= 25) {
-      delta += 4;
-      parts.push(`未来 3 天累计降雨 ${round1(rain)}mm，顺延 4 天`);
-    } else if (rain >= 10) {
       delta += 2;
-      parts.push(`未来 3 天累计降雨 ${round1(rain)}mm，顺延 2 天`);
+      parts.push(`未来 3 天累计降雨 ${round1(rain)}mm，室内湿度偏高，顺延 2 天`);
+    } else if (rain >= 10) {
+      delta += 1;
+      parts.push(`未来 3 天累计降雨 ${round1(rain)}mm，室内湿度偏高，顺延 1 天`);
     }
 
     const heatAll = daily.temperature.length === 3

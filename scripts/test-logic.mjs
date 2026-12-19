@@ -79,19 +79,19 @@ check('weatherAdjust：forecast 为 null', () => {
   assert.equal(r.reason, '无天气数据');
 });
 
-check('weatherAdjust：未来 3 天降雨 ≥25mm 顺延 4 天', () => {
+check('weatherAdjust：未来 3 天降雨 ≥25mm 顺延 2 天', () => {
   const r = weatherAdjust(3, [
     { precipitation: 10 }, { precipitation: 10 }, { precipitation: 5 },
   ], {});
-  assert.equal(r.delta, 4);
+  assert.equal(r.delta, 2);
   assert.ok(r.reason.includes('降雨'));
 });
 
-check('weatherAdjust：未来 3 天降雨 ≥10mm 顺延 2 天', () => {
+check('weatherAdjust：未来 3 天降雨 ≥10mm 顺延 1 天', () => {
   const r = weatherAdjust(3, [
     { precipitation: 4 }, { precipitation: 4 }, { precipitation: 2 },
   ], {});
-  assert.equal(r.delta, 2);
+  assert.equal(r.delta, 1);
 });
 
 check('weatherAdjust：连续 3 天高温提前 1 天', () => {
@@ -119,7 +119,7 @@ check('weatherAdjust：兼容 Open-Meteo 对象形状', () => {
     precipitation_sum: [10, 10, 10],
     temperature_2m_max: [20, 20, 20],
   }, {});
-  assert.equal(r.delta, 4);
+  assert.equal(r.delta, 2);
 });
 
 check('演示①大雨：未来 3 天累计降雨 30mm', () => {
@@ -127,7 +127,7 @@ check('演示①大雨：未来 3 天累计降雨 30mm', () => {
   const forecast = { precipitation_sum: [10, 10, 10], temperature_2m_max: [22, 22, 22] };
   const result = weatherAdjust(before, forecast, {});
   console.log(`  调整前 ${before} 天 → 调整后 ${before + result.delta} 天｜delta=${result.delta}｜${result.reason}`);
-  assert.equal(before + result.delta, 7);
+  assert.equal(before + result.delta, 5);
 });
 
 check('演示②小雨：未来 3 天累计降雨 12mm', () => {
@@ -135,7 +135,7 @@ check('演示②小雨：未来 3 天累计降雨 12mm', () => {
   const forecast = { precipitation_sum: [4, 4, 4], temperature_2m_max: [22, 22, 22] };
   const result = weatherAdjust(before, forecast, {});
   console.log(`  调整前 ${before} 天 → 调整后 ${before + result.delta} 天｜delta=${result.delta}｜${result.reason}`);
-  assert.equal(before + result.delta, 5);
+  assert.equal(before + result.delta, 4);
 });
 
 check('演示③持续高温：未来 3 天最高温都是 35℃', () => {
@@ -246,7 +246,7 @@ check('buildEvents：下雨把第一次浇水顺延', () => {
     today: '2026-05-11',
     horizonDays: 12,
   });
-  assert.equal(events[0].ymd, '2026-05-17');
+  assert.equal(events[0].ymd, '2026-05-15');
 });
 
 check('buildEvents：高温把第一次浇水提前', () => {
@@ -291,7 +291,7 @@ const sample = {
   type: 'water',
   ymd: '2026-05-13',
   summary: '💧 浇水：绿萝',
-  description: '植物：绿萝\n上次浇水：2026-05-10\n调整：未来 3 天累计降雨 26mm，顺延 4 天，注意通风；别积水',
+  description: '植物：绿萝\n上次浇水：2026-05-10\n调整：未来 3 天累计降雨 26mm，顺延 2 天，注意通风；别积水',
 };
 
 check('buildICS：全天事件、DTSTAMP、绝对提醒时间', () => {
