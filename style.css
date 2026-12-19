@@ -317,6 +317,26 @@ h2 {
   color: var(--danger);
 }
 
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1.4;
+  z-index: 100;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.toast.is-error {
+  background: var(--danger);
+}
+
 @media (min-width: 720px) {
   .app-header,
   .tabs,

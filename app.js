@@ -45,6 +45,7 @@ const els = {
   settingsStatus: document.getElementById('settings-status'),
   recordsList: document.getElementById('records-list'),
   recordsStatus: document.getElementById('records-status'),
+  toast: document.getElementById('toast'),
 };
 
 init();
@@ -76,6 +77,10 @@ async function init() {
     renderPlants();
     renderRecords();
     setupCalendar();
+
+    if (!ghConfig().token) {
+      setRecordsStatus('还没有填 token：请到设置页粘贴 GitHub token，否则点按钮无法保存。', true);
+    }
   } catch (error) {
     showError(error);
     els.todayList.replaceChildren(note('数据没有加载成功，先看页面顶部的提示。'));
@@ -458,16 +463,27 @@ function setupRecords() {
 }
 
 function renderRecords() {
-  const plants = data.plants.filter((plant) => plant && plant.archived !== true);
+  const sorted = data.plants
+    .filter((plant) => plant && plant.archived !== true)
+    .map((plant) => ({
+      plant,
+      next: data.events.find((event) => event.plantId === plant.id) || null,
+    }))
+    .sort((a, b) => {
+      const ay = a.next ? a.next.ymd : '9999-99-99';
+      const by = b.next ? b.next.ymd : '9999-99-99';
+      return ay < by ? -1 : ay > by ? 1 : 0;
+    })
+    .map((item) => item.plant);
 
   els.recordsList.replaceChildren();
 
-  if (plants.length === 0) {
+  if (sorted.length === 0) {
     els.recordsList.append(note('还没有植物。'));
     return;
   }
 
-  for (const plant of plants) els.recordsList.append(recordCard(plant));
+  for (const plant of sorted) els.recordsList.append(recordCard(plant));
 }
 
 function recordCard(plant) {
@@ -476,6 +492,7 @@ function recordCard(plant) {
     ? data.records[plant.id]
     : {};
   const last = isSelf ? record.lastChecked : record.lastWatered;
+  const scheduled = data.events.find((event) => event.plantId === plant.id);
 
   const card = document.createElement('article');
   card.className = 'card';
@@ -486,7 +503,7 @@ function recordCard(plant) {
 
   const info = document.createElement('p');
   info.className = 'card-location';
-  info.textContent = `${isSelf ? '自吸水' : '需浇水'} · 上次${isSelf ? '检查' : '浇水'}：${last || '暂无记录'} · 上次施肥：${record.lastFertilized || '暂无记录'}`;
+  info.textContent = `${isSelf ? '自吸水' : '需浇水'} · 上次${isSelf ? '检查' : '浇水'}：${last || '暂无记录'} · 下次：${scheduled ? scheduled.ymd : '—'} · 上次施肥：${record.lastFertilized || '暂无记录'}`;
 
   const row = document.createElement('div');
   row.className = 'btn-row';
@@ -536,16 +553,33 @@ async function markDone(plantId, action) {
 
   try {
     await ghPut('state.json', `${JSON.stringify(data.records, null, 2)}\n`);
-    setRecordsStatus(`已记录：${plant.name || plant.id} ${RECORD_LABEL[action]} ${today}。`);
+    const message = `已记录：${plant.name || plant.id} ${RECORD_LABEL[action]} ${today}。`;
+    setRecordsStatus(message);
+    showToast(message);
     renderPlants();
   } catch (error) {
     data.records = snapshot;
     renderRecords();
-    setRecordsStatus(error && error.message ? error.message : '提交失败：未知错误', true);
+    const message = error && error.message ? error.message : '提交失败：未知错误';
+    setRecordsStatus(message, true);
+    showToast(message, true);
   } finally {
     saving = false;
     renderRecords();
   }
+}
+
+let toastTimer = null;
+
+function showToast(text, isError = false) {
+  if (!els.toast) return;
+  els.toast.textContent = text;
+  els.toast.classList.toggle('is-error', Boolean(isError));
+  els.toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    els.toast.hidden = true;
+  }, 5000);
 }
 
 function setRecordsStatus(text, isError = false) {
@@ -588,10 +622,14 @@ function describeGitHubError(status, detail) {
 }
 
 async function ghFetch(url, options) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
   try {
-    return await fetch(url, options);
+    return await fetch(url, { ...options, signal: controller.signal });
   } catch {
-    throw new Error('网络错误：连不上 GitHub，请检查网络后重试。');
+    throw new Error('网络错误：连不上 GitHub 或超时，请检查网络/代理后重试。');
+  } finally {
+    clearTimeout(timer);
   }
 }
 
