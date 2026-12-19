@@ -19,9 +19,9 @@
       "wateringMode": "manual",
       "interval": {
         "spring": 14,
-        "summer": 10,
+        "summer": 12,
         "autumn": 14,
-        "winter": 21
+        "winter": 28
       },
       "checkInterval": null,
       "droughtTolerant": true,
