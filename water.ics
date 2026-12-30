@@ -5,19 +5,20 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:浇花提醒
 BEGIN:VEVENT
-UID:plant-foxtail-fern-water-20261231@plant-care
-DTSTAMP:20261231T110000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
+UID:plant-foxtail-fern-water-20261230@plant-care
+DTSTAMP:20261230T110000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
 SUMMARY:💧 浇水：狐尾天门冬（慢浇透）
 DESCRIPTION:植物：狐尾天门冬\n上次浇水：2026-12-17\n本次间
- 隔：14 天（光照系数 0.55：9→12 天）\n天气原因：耐旱，
- 顺延 2 天\n浇水法：慢浇透\n备注：见干见湿：表土 2–3c
- m 干透再浇透，倒掉积水；怕涝。4–9 月每月一次稀薄液
- 肥。喜散射光；通风差，浇水后别闷着；晚上浇完开门
- 通风。\n下次施肥：2027-04-28
+ 隔：12 天（光照系数 0.55：9→12 天）\n天气原因：未参考
+ 天气\n浇水法：慢浇透\n备注：见干见湿：表土 2–3cm 干
+ 透再浇透，倒掉积水；怕涝。4–9 月每月一次稀薄液肥
+ 。喜散射光；通风差，浇水后别闷着；晚上浇完开门通
+ 风。\n下次施肥：2027-04-29\n状态：已逾期 1 天，请尽快处
+ 理
 BEGIN:VALARM
-TRIGGER;VALUE=DATE-TIME:20261231T103000Z
+TRIGGER;VALUE=DATE-TIME:20261230T103000Z
 ACTION:DISPLAY
 DESCRIPTION:💧 浇水：狐尾天门冬（慢浇透）
 END:VALARM
@@ -29,11 +30,11 @@ DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:💧 浇水：袖珍椰子（慢浇透·保持微湿）
 DESCRIPTION:植物：袖珍椰子\n上次浇水：2026-12-19\n本次间隔
- ：13 天（光照系数 0.55：10→13 天）\n天气原因：未参考
- 天气\n浇水法：慢浇透·保持微湿\n备注：保持微湿：表
+ ：13 天（光照系数 0.55：10→13 天）\n天气原因：天气无
+ 影响\n浇水法：慢浇透·保持微湿\n备注：保持微湿：表
  土 1–2cm 干了浇透，倒掉积水。4–10 月每月一次稀薄液
  肥。耐阴；通风差，注意别积水；晚上浇完开门通风。\n
- 下次施肥：2027-04-28
+ 下次施肥：2027-04-29
 BEGIN:VALARM
 TRIGGER;VALUE=DATE-TIME:20270101T103000Z
 ACTION:DISPLAY
@@ -97,24 +98,6 @@ DESCRIPTION:💧 浇水：锦华巴西龙骨（慢浇透）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plant-foxtail-fern-water-20270112@plant-care
-DTSTAMP:20270112T110000Z
-DTSTART;VALUE=DATE:20270112
-DTEND;VALUE=DATE:20270113
-SUMMARY:💧 浇水：狐尾天门冬（慢浇透）
-DESCRIPTION:植物：狐尾天门冬\n上次浇水：2026-12-31\n本次间
- 隔：12 天（光照系数 0.55：9→12 天）\n天气原因：无（按
- 固定间隔）\n浇水法：慢浇透\n备注：见干见湿：表土 2
- –3cm 干透再浇透，倒掉积水；怕涝。4–9 月每月一次稀
- 薄液肥。喜散射光；通风差，浇水后别闷着；晚上浇完
- 开门通风。\n下次施肥：2027-04-28
-BEGIN:VALARM
-TRIGGER;VALUE=DATE-TIME:20270112T103000Z
-ACTION:DISPLAY
-DESCRIPTION:💧 浇水：狐尾天门冬（慢浇透）
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:plant-parlor-palm-water-20270114@plant-care
 DTSTAMP:20270114T110000Z
 DTSTART;VALUE=DATE:20270114
@@ -125,7 +108,7 @@ DESCRIPTION:植物：袖珍椰子\n上次浇水：2027-01-01\n本次间隔
  固定间隔）\n浇水法：慢浇透·保持微湿\n备注：保持微
  湿：表土 1–2cm 干了浇透，倒掉积水。4–10 月每月一次
  稀薄液肥。耐阴；通风差，注意别积水；晚上浇完开门
- 通风。\n下次施肥：2027-04-28
+ 通风。\n下次施肥：2027-04-29
 BEGIN:VALARM
 TRIGGER;VALUE=DATE-TIME:20270114T103000Z
 ACTION:DISPLAY
@@ -150,24 +133,6 @@ DESCRIPTION:💧 浇水：小香松（少量慢浇）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plant-foxtail-fern-water-20270124@plant-care
-DTSTAMP:20270124T110000Z
-DTSTART;VALUE=DATE:20270124
-DTEND;VALUE=DATE:20270125
-SUMMARY:💧 浇水：狐尾天门冬（慢浇透）
-DESCRIPTION:植物：狐尾天门冬\n上次浇水：2027-01-12\n本次间
- 隔：12 天（光照系数 0.55：9→12 天）\n天气原因：无（按
- 固定间隔）\n浇水法：慢浇透\n备注：见干见湿：表土 2
- –3cm 干透再浇透，倒掉积水；怕涝。4–9 月每月一次稀
- 薄液肥。喜散射光；通风差，浇水后别闷着；晚上浇完
- 开门通风。\n下次施肥：2027-04-28
-BEGIN:VALARM
-TRIGGER;VALUE=DATE-TIME:20270124T103000Z
-ACTION:DISPLAY
-DESCRIPTION:💧 浇水：狐尾天门冬（慢浇透）
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:plant-parlor-palm-water-20270127@plant-care
 DTSTAMP:20270127T110000Z
 DTSTART;VALUE=DATE:20270127
@@ -178,7 +143,7 @@ DESCRIPTION:植物：袖珍椰子\n上次浇水：2027-01-14\n本次间隔
  固定间隔）\n浇水法：慢浇透·保持微湿\n备注：保持微
  湿：表土 1–2cm 干了浇透，倒掉积水。4–10 月每月一次
  稀薄液肥。耐阴；通风差，注意别积水；晚上浇完开门
- 通风。\n下次施肥：2027-04-28
+ 通风。\n下次施肥：2027-04-29
 BEGIN:VALARM
 TRIGGER;VALUE=DATE-TIME:20270127T103000Z
 ACTION:DISPLAY
@@ -202,24 +167,6 @@ BEGIN:VALARM
 TRIGGER;VALUE=DATE-TIME:20270203T103000Z
 ACTION:DISPLAY
 DESCRIPTION:💧 浇水：万重山（慢浇透）
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:plant-foxtail-fern-water-20270205@plant-care
-DTSTAMP:20270205T110000Z
-DTSTART;VALUE=DATE:20270205
-DTEND;VALUE=DATE:20270206
-SUMMARY:💧 浇水：狐尾天门冬（慢浇透）
-DESCRIPTION:植物：狐尾天门冬\n上次浇水：2027-01-24\n本次间
- 隔：12 天（光照系数 0.55：9→12 天）\n天气原因：无（按
- 固定间隔）\n浇水法：慢浇透\n备注：见干见湿：表土 2
- –3cm 干透再浇透，倒掉积水；怕涝。4–9 月每月一次稀
- 薄液肥。喜散射光；通风差，浇水后别闷着；晚上浇完
- 开门通风。\n下次施肥：2027-04-28
-BEGIN:VALARM
-TRIGGER;VALUE=DATE-TIME:20270205T103000Z
-ACTION:DISPLAY
-DESCRIPTION:💧 浇水：狐尾天门冬（慢浇透）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -270,7 +217,7 @@ DESCRIPTION:植物：袖珍椰子\n上次浇水：2027-01-27\n本次间隔
  固定间隔）\n浇水法：慢浇透·保持微湿\n备注：保持微
  湿：表土 1–2cm 干了浇透，倒掉积水。4–10 月每月一次
  稀薄液肥。耐阴；通风差，注意别积水；晚上浇完开门
- 通风。\n下次施肥：2027-04-28
+ 通风。\n下次施肥：2027-04-29
 BEGIN:VALARM
 TRIGGER;VALUE=DATE-TIME:20270209T103000Z
 ACTION:DISPLAY
@@ -296,24 +243,6 @@ DESCRIPTION:💧 浇水：锦华巴西龙骨（慢浇透）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plant-foxtail-fern-water-20270217@plant-care
-DTSTAMP:20270217T110000Z
-DTSTART;VALUE=DATE:20270217
-DTEND;VALUE=DATE:20270218
-SUMMARY:💧 浇水：狐尾天门冬（慢浇透）
-DESCRIPTION:植物：狐尾天门冬\n上次浇水：2027-02-05\n本次间
- 隔：12 天（光照系数 0.55：9→12 天）\n天气原因：无（按
- 固定间隔）\n浇水法：慢浇透\n备注：见干见湿：表土 2
- –3cm 干透再浇透，倒掉积水；怕涝。4–9 月每月一次稀
- 薄液肥。喜散射光；通风差，浇水后别闷着；晚上浇完
- 开门通风。\n下次施肥：2027-04-28
-BEGIN:VALARM
-TRIGGER;VALUE=DATE-TIME:20270217T103000Z
-ACTION:DISPLAY
-DESCRIPTION:💧 浇水：狐尾天门冬（慢浇透）
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:plant-parlor-palm-water-20270222@plant-care
 DTSTAMP:20270222T110000Z
 DTSTART;VALUE=DATE:20270222
@@ -324,7 +253,7 @@ DESCRIPTION:植物：袖珍椰子\n上次浇水：2027-02-09\n本次间隔
  固定间隔）\n浇水法：慢浇透·保持微湿\n备注：保持微
  湿：表土 1–2cm 干了浇透，倒掉积水。4–10 月每月一次
  稀薄液肥。耐阴；通风差，注意别积水；晚上浇完开门
- 通风。\n下次施肥：2027-04-28
+ 通风。\n下次施肥：2027-04-29
 BEGIN:VALARM
 TRIGGER;VALUE=DATE-TIME:20270222T103000Z
 ACTION:DISPLAY
