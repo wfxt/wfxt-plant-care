@@ -5,20 +5,20 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:浇花提醒
 BEGIN:VEVENT
-UID:plant-foxtail-fern-water-20261231@plant-care
-DTSTAMP:20261231T110000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
+UID:plant-foxtail-fern-water-20270101@plant-care
+DTSTAMP:20270101T110000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
 SUMMARY:💧 浇水：狐尾天门冬（慢浇透）
 DESCRIPTION:植物：狐尾天门冬\n上次浇水：2026-12-17\n本次间
  隔：12 天（光照系数 0.55：9→12 天）\n天气原因：未参考
  天气\n浇水法：慢浇透\n备注：见干见湿：表土 2–3cm 干
  透再浇透，倒掉积水；怕涝。4–9 月每月一次稀薄液肥
  。喜散射光；通风差，浇水后别闷着；晚上浇完开门通
- 风。\n下次施肥：2027-04-30\n状态：已逾期 2 天，请尽快处
+ 风。\n下次施肥：2027-04-01\n状态：已逾期 3 天，请尽快处
  理
 BEGIN:VALARM
-TRIGGER;VALUE=DATE-TIME:20261231T103000Z
+TRIGGER;VALUE=DATE-TIME:20270101T103000Z
 ACTION:DISPLAY
 DESCRIPTION:💧 浇水：狐尾天门冬（慢浇透）
 END:VALARM
@@ -34,7 +34,7 @@ DESCRIPTION:植物：袖珍椰子\n上次浇水：2026-12-19\n本次间隔
  影响\n浇水法：慢浇透·保持微湿\n备注：保持微湿：表
  土 1–2cm 干了浇透，倒掉积水。4–10 月每月一次稀薄液
  肥。耐阴；通风差，注意别积水；晚上浇完开门通风。\n
- 下次施肥：2027-04-30
+ 下次施肥：2027-04-01
 BEGIN:VALARM
 TRIGGER;VALUE=DATE-TIME:20270101T103000Z
 ACTION:DISPLAY
@@ -42,20 +42,20 @@ DESCRIPTION:💧 浇水：袖珍椰子（慢浇透·保持微湿）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plant-fairy-castle-water-20270103@plant-care
-DTSTAMP:20270103T110000Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
+UID:plant-fairy-castle-water-20270105@plant-care
+DTSTAMP:20270105T110000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
 SUMMARY:💧 浇水：万重山（慢浇透）
 DESCRIPTION:植物：万重山\n上次浇水：2026-12-03\n本次间隔：
- 31 天（光照系数 0.55：24→31 天）\n天气原因：未参考天
- 气\n浇水法：慢浇透\n备注：干透浇透：土完全干透（竹
- 签插到底）再浇，浇到盆底出水，倒掉积水。不施肥（
- 换盆时少量基肥即可）。喜强光；通风差、晚上浇完开
- 门通风。百科：仙人掌科山影拳，耐旱怕涝，缺光会徒
- 长。
+ 33 天（光照系数 0.55：24→31 天）\n天气原因：耐旱，顺
+ 延 2 天\n浇水法：慢浇透\n备注：干透浇透：土完全干透
+ （竹签插到底）再浇，浇到盆底出水，倒掉积水。不施
+ 肥（换盆时少量基肥即可）。喜强光；通风差、晚上浇
+ 完开门通风。百科：仙人掌科山影拳，耐旱怕涝，缺光
+ 会徒长。
 BEGIN:VALARM
-TRIGGER;VALUE=DATE-TIME:20270103T103000Z
+TRIGGER;VALUE=DATE-TIME:20270105T103000Z
 ACTION:DISPLAY
 DESCRIPTION:💧 浇水：万重山（慢浇透）
 END:VALARM
@@ -108,7 +108,7 @@ DESCRIPTION:植物：袖珍椰子\n上次浇水：2027-01-01\n本次间隔
  固定间隔）\n浇水法：慢浇透·保持微湿\n备注：保持微
  湿：表土 1–2cm 干了浇透，倒掉积水。4–10 月每月一次
  稀薄液肥。耐阴；通风差，注意别积水；晚上浇完开门
- 通风。\n下次施肥：2027-04-30
+ 通风。\n下次施肥：2027-04-01
 BEGIN:VALARM
 TRIGGER;VALUE=DATE-TIME:20270114T103000Z
 ACTION:DISPLAY
@@ -143,7 +143,7 @@ DESCRIPTION:植物：袖珍椰子\n上次浇水：2027-01-14\n本次间隔
  固定间隔）\n浇水法：慢浇透·保持微湿\n备注：保持微
  湿：表土 1–2cm 干了浇透，倒掉积水。4–10 月每月一次
  稀薄液肥。耐阴；通风差，注意别积水；晚上浇完开门
- 通风。\n下次施肥：2027-04-30
+ 通风。\n下次施肥：2027-04-01
 BEGIN:VALARM
 TRIGGER;VALUE=DATE-TIME:20270127T103000Z
 ACTION:DISPLAY
@@ -151,12 +151,12 @@ DESCRIPTION:💧 浇水：袖珍椰子（慢浇透·保持微湿）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plant-fairy-castle-water-20270203@plant-care
-DTSTAMP:20270203T110000Z
-DTSTART;VALUE=DATE:20270203
-DTEND;VALUE=DATE:20270204
+UID:plant-fairy-castle-water-20270205@plant-care
+DTSTAMP:20270205T110000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
 SUMMARY:💧 浇水：万重山（慢浇透）
-DESCRIPTION:植物：万重山\n上次浇水：2027-01-03\n本次间隔：
+DESCRIPTION:植物：万重山\n上次浇水：2027-01-05\n本次间隔：
  31 天（光照系数 0.55：24→31 天）\n天气原因：无（按固
  定间隔）\n浇水法：慢浇透\n备注：干透浇透：土完全干
  透（竹签插到底）再浇，浇到盆底出水，倒掉积水。不
@@ -164,7 +164,7 @@ DESCRIPTION:植物：万重山\n上次浇水：2027-01-03\n本次间隔：
  浇完开门通风。百科：仙人掌科山影拳，耐旱怕涝，缺
  光会徒长。
 BEGIN:VALARM
-TRIGGER;VALUE=DATE-TIME:20270203T103000Z
+TRIGGER;VALUE=DATE-TIME:20270205T103000Z
 ACTION:DISPLAY
 DESCRIPTION:💧 浇水：万重山（慢浇透）
 END:VALARM
@@ -217,7 +217,7 @@ DESCRIPTION:植物：袖珍椰子\n上次浇水：2027-01-27\n本次间隔
  固定间隔）\n浇水法：慢浇透·保持微湿\n备注：保持微
  湿：表土 1–2cm 干了浇透，倒掉积水。4–10 月每月一次
  稀薄液肥。耐阴；通风差，注意别积水；晚上浇完开门
- 通风。\n下次施肥：2027-04-30
+ 通风。\n下次施肥：2027-04-01
 BEGIN:VALARM
 TRIGGER;VALUE=DATE-TIME:20270209T103000Z
 ACTION:DISPLAY
@@ -253,7 +253,7 @@ DESCRIPTION:植物：袖珍椰子\n上次浇水：2027-02-09\n本次间隔
  固定间隔）\n浇水法：慢浇透·保持微湿\n备注：保持微
  湿：表土 1–2cm 干了浇透，倒掉积水。4–10 月每月一次
  稀薄液肥。耐阴；通风差，注意别积水；晚上浇完开门
- 通风。\n下次施肥：2027-04-30
+ 通风。\n下次施肥：2027-04-01
 BEGIN:VALARM
 TRIGGER;VALUE=DATE-TIME:20270222T103000Z
 ACTION:DISPLAY
