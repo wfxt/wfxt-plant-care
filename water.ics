@@ -5,38 +5,38 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:浇花提醒
 BEGIN:VEVENT
-UID:plant-foxtail-fern-water-20270101@plant-care
-DTSTAMP:20270101T110000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
+UID:plant-foxtail-fern-water-20270102@plant-care
+DTSTAMP:20270102T110000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
 SUMMARY:💧 浇水：狐尾天门冬（慢浇透）
 DESCRIPTION:植物：狐尾天门冬\n上次浇水：2026-12-17\n本次间
  隔：12 天（光照系数 0.55：9→12 天）\n天气原因：未参考
  天气\n浇水法：慢浇透\n备注：见干见湿：表土 2–3cm 干
  透再浇透，倒掉积水；怕涝。4–9 月每月一次稀薄液肥
  。喜散射光；通风差，浇水后别闷着；晚上浇完开门通
- 风。\n下次施肥：2027-04-01\n状态：已逾期 3 天，请尽快处
+ 风。\n下次施肥：2027-04-02\n状态：已逾期 4 天，请尽快处
  理
 BEGIN:VALARM
-TRIGGER;VALUE=DATE-TIME:20270101T103000Z
+TRIGGER;VALUE=DATE-TIME:20270102T103000Z
 ACTION:DISPLAY
 DESCRIPTION:💧 浇水：狐尾天门冬（慢浇透）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plant-parlor-palm-water-20270101@plant-care
-DTSTAMP:20270101T110000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
+UID:plant-parlor-palm-water-20270102@plant-care
+DTSTAMP:20270102T110000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
 SUMMARY:💧 浇水：袖珍椰子（慢浇透·保持微湿）
 DESCRIPTION:植物：袖珍椰子\n上次浇水：2026-12-19\n本次间隔
- ：13 天（光照系数 0.55：10→13 天）\n天气原因：天气无
- 影响\n浇水法：慢浇透·保持微湿\n备注：保持微湿：表
+ ：13 天（光照系数 0.55：10→13 天）\n天气原因：未参考
+ 天气\n浇水法：慢浇透·保持微湿\n备注：保持微湿：表
  土 1–2cm 干了浇透，倒掉积水。4–10 月每月一次稀薄液
  肥。耐阴；通风差，注意别积水；晚上浇完开门通风。\n
- 下次施肥：2027-04-01
+ 下次施肥：2027-04-02\n状态：已逾期 1 天，请尽快处理
 BEGIN:VALARM
-TRIGGER;VALUE=DATE-TIME:20270101T103000Z
+TRIGGER;VALUE=DATE-TIME:20270102T103000Z
 ACTION:DISPLAY
 DESCRIPTION:💧 浇水：袖珍椰子（慢浇透·保持微湿）
 END:VALARM
@@ -98,24 +98,6 @@ DESCRIPTION:💧 浇水：锦华巴西龙骨（慢浇透）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plant-parlor-palm-water-20270114@plant-care
-DTSTAMP:20270114T110000Z
-DTSTART;VALUE=DATE:20270114
-DTEND;VALUE=DATE:20270115
-SUMMARY:💧 浇水：袖珍椰子（慢浇透·保持微湿）
-DESCRIPTION:植物：袖珍椰子\n上次浇水：2027-01-01\n本次间隔
- ：13 天（光照系数 0.55：10→13 天）\n天气原因：无（按
- 固定间隔）\n浇水法：慢浇透·保持微湿\n备注：保持微
- 湿：表土 1–2cm 干了浇透，倒掉积水。4–10 月每月一次
- 稀薄液肥。耐阴；通风差，注意别积水；晚上浇完开门
- 通风。\n下次施肥：2027-04-01
-BEGIN:VALARM
-TRIGGER;VALUE=DATE-TIME:20270114T103000Z
-ACTION:DISPLAY
-DESCRIPTION:💧 浇水：袖珍椰子（慢浇透·保持微湿）
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:plant-golden-crest-water-20270117@plant-care
 DTSTAMP:20270117T110000Z
 DTSTART;VALUE=DATE:20270117
@@ -130,24 +112,6 @@ BEGIN:VALARM
 TRIGGER;VALUE=DATE-TIME:20270117T103000Z
 ACTION:DISPLAY
 DESCRIPTION:💧 浇水：小香松（少量慢浇）
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:plant-parlor-palm-water-20270127@plant-care
-DTSTAMP:20270127T110000Z
-DTSTART;VALUE=DATE:20270127
-DTEND;VALUE=DATE:20270128
-SUMMARY:💧 浇水：袖珍椰子（慢浇透·保持微湿）
-DESCRIPTION:植物：袖珍椰子\n上次浇水：2027-01-14\n本次间隔
- ：13 天（光照系数 0.55：10→13 天）\n天气原因：无（按
- 固定间隔）\n浇水法：慢浇透·保持微湿\n备注：保持微
- 湿：表土 1–2cm 干了浇透，倒掉积水。4–10 月每月一次
- 稀薄液肥。耐阴；通风差，注意别积水；晚上浇完开门
- 通风。\n下次施肥：2027-04-01
-BEGIN:VALARM
-TRIGGER;VALUE=DATE-TIME:20270127T103000Z
-ACTION:DISPLAY
-DESCRIPTION:💧 浇水：袖珍椰子（慢浇透·保持微湿）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -207,24 +171,6 @@ DESCRIPTION:💧 浇水：小香松（少量慢浇）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plant-parlor-palm-water-20270209@plant-care
-DTSTAMP:20270209T110000Z
-DTSTART;VALUE=DATE:20270209
-DTEND;VALUE=DATE:20270210
-SUMMARY:💧 浇水：袖珍椰子（慢浇透·保持微湿）
-DESCRIPTION:植物：袖珍椰子\n上次浇水：2027-01-27\n本次间隔
- ：13 天（光照系数 0.55：10→13 天）\n天气原因：无（按
- 固定间隔）\n浇水法：慢浇透·保持微湿\n备注：保持微
- 湿：表土 1–2cm 干了浇透，倒掉积水。4–10 月每月一次
- 稀薄液肥。耐阴；通风差，注意别积水；晚上浇完开门
- 通风。\n下次施肥：2027-04-01
-BEGIN:VALARM
-TRIGGER;VALUE=DATE-TIME:20270209T103000Z
-ACTION:DISPLAY
-DESCRIPTION:💧 浇水：袖珍椰子（慢浇透·保持微湿）
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:plant-dragon-bone-water-20270212@plant-care
 DTSTAMP:20270212T110000Z
 DTSTART;VALUE=DATE:20270212
@@ -240,24 +186,6 @@ BEGIN:VALARM
 TRIGGER;VALUE=DATE-TIME:20270212T103000Z
 ACTION:DISPLAY
 DESCRIPTION:💧 浇水：锦华巴西龙骨（慢浇透）
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:plant-parlor-palm-water-20270222@plant-care
-DTSTAMP:20270222T110000Z
-DTSTART;VALUE=DATE:20270222
-DTEND;VALUE=DATE:20270223
-SUMMARY:💧 浇水：袖珍椰子（慢浇透·保持微湿）
-DESCRIPTION:植物：袖珍椰子\n上次浇水：2027-02-09\n本次间隔
- ：13 天（光照系数 0.55：10→13 天）\n天气原因：无（按
- 固定间隔）\n浇水法：慢浇透·保持微湿\n备注：保持微
- 湿：表土 1–2cm 干了浇透，倒掉积水。4–10 月每月一次
- 稀薄液肥。耐阴；通风差，注意别积水；晚上浇完开门
- 通风。\n下次施肥：2027-04-01
-BEGIN:VALARM
-TRIGGER;VALUE=DATE-TIME:20270222T103000Z
-ACTION:DISPLAY
-DESCRIPTION:💧 浇水：袖珍椰子（慢浇透·保持微湿）
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
